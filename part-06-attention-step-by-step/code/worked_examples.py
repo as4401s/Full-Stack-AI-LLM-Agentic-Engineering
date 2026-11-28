@@ -108,6 +108,9 @@ def causal():
     print(f"  row 1 sees token 1 only: weights {[round(float(w), 4) for w in weights[0]]}")
     e = np.exp(scaled[1, :2])
     print(f"  row 2 sees tokens 1 and 2: exp {[round(float(x), 4) for x in e]}, sum {e.sum():.4f}, weights {[round(float(x), 4) for x in e / e.sum()]}")
+    masked_row = scaled[1] + np.where(mask[1], -np.inf, 0.0)         # the mask holds 0 where a token may look and minus infinity above the diagonal
+    print(f"  the same row written as scores plus mask: {[round(float(x), 4) for x in scaled[1]]} + [0, 0, -inf] = {[round(float(x), 4) for x in masked_row]}, "
+          f"exp = {[round(float(x), 4) for x in np.exp(masked_row)]} (e to the minus infinity is exactly 0)")
     print(f"  row 3 sees all three: weights {[round(float(w), 4) for w in weights[2]]}  (nothing to switch off)")
     print(f"  all rows add up to 1: {np.allclose(weights.sum(axis=1), 1)}")
     keys2, values2 = KEYS.copy(), VALUES.copy()
@@ -169,6 +172,19 @@ def running_softmax():
     print(f"  at the end: output = weighted sum / l = {acc:.4f} / {l:.4f} = {acc / l:.4f}  (the same as all at once)")
 
 
+def shapes():
+    """The whole recipe softmax(Q K^T / sqrt(d)) V as matrix shapes: N tokens, d numbers each."""
+    print("\n== 9. The whole recipe in one line: check the shapes")
+    n_tokens, d = 3, 2
+    q = KEYS.copy()                                                  # N x d (every token asks)
+    scores = q @ KEYS.T / math.sqrt(d)                               # (N x d) times (d x N) = N x N
+    out, _ = na.attention(q, KEYS, VALUES)                           # softmax of the scores, times V (N x d) = N x d
+    print(f"  Q is {q.shape[0]} x {q.shape[1]}, K transposed is {KEYS.T.shape[0]} x {KEYS.T.shape[1]}, so the scores are {scores.shape[0]} x {scores.shape[1]}")
+    print(f"  scores {scores.shape[0]} x {scores.shape[1]} times V {VALUES.shape[0]} x {VALUES.shape[1]} gives the output {out.shape[0]} x {out.shape[1]}")
+    one, _ = na.attention(QUERY, KEYS, VALUES)
+    print(f"  with one query: (1 x {d}) times ({d} x {n_tokens}) = 1 x {n_tokens} scores, then times V gives 1 x {one.shape[1]}: {[round(float(x), 2) for x in one[0]]}")
+
+
 def main():
     projections()
     one_question()
@@ -178,6 +194,7 @@ def main():
     two_heads()
     growth()
     running_softmax()
+    shapes()
 
 
 if __name__ == "__main__":

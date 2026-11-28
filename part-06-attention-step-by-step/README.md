@@ -309,6 +309,7 @@ $ uv run python worked_examples.py
   switched off (True = future): [[0, 1, 1], [0, 0, 1], [0, 0, 0]]
   row 1 sees token 1 only: weights [1.0, 0.0, 0.0]
   row 2 sees tokens 1 and 2: exp [1.0, 2.0281], sum 3.0281, weights [0.3302, 0.6698]
+  the same row written as scores plus mask: [0.0, 0.7071, 0.7071] + [0, 0, -inf] = [0.0, 0.7071, -inf], exp = [1.0, 2.0281, 0.0] (e to the minus infinity is exactly 0)
   row 3 sees all three: weights [0.2483, 0.2483, 0.5035]  (nothing to switch off)
   all rows add up to 1: True
   replace token 3 by [9, 9] and look at the outputs of tokens 1 and 2:
@@ -336,6 +337,11 @@ $ uv run python worked_examples.py
   block 1: scores [1.0, 0.0]  new maximum m = 1  nothing to shrink yet  running sum l = 1.3679  running weighted sum = 2.0000
   block 2: scores [1.0, 2.0]  new maximum m = 2  shrink the old totals by exp(1 - 2) = 0.3679  running sum l = 1.8711  running weighted sum = 4.1036
   at the end: output = weighted sum / l = 4.1036 / 1.8711 = 2.1932  (the same as all at once)
+
+== 9. The whole recipe in one line: check the shapes
+  Q is 3 x 2, K transposed is 2 x 3, so the scores are 3 x 3
+  scores 3 x 3 times V 3 x 2 gives the output 3 x 2
+  with one query: (1 x 2) times (2 x 3) = 1 x 3 scores, then times V gives 1 x 2: [1.2, 0.8]
 [exit 0]
 ```
 

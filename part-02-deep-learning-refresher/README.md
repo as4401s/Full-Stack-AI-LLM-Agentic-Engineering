@@ -139,6 +139,16 @@ each unit is kept half the time and doubled, so on average it stays the same: [2
 weight decay: weight 2.0, learning rate 0.1, decay 0.1 -> factor 0.99 -> new weight 1.98
 schedule (base 0.1, warmup 2, total 10): [0.05, 0.1, 0.1, 0.0962, 0.0854, 0.0691, 0.05, 0.0309, 0.0146, 0.0038, 0.0]
 pi in bfloat16 = 3.140625, 1.001 in bfloat16 = 1.0, 1000.7 in bfloat16 = 1000.0
+slope at w = 0.0: 2 * (0.0 - 2) = -4.0
+slope at w = 2.0: 2 * (2.0 - 2) = 0.0
+slope at w = 3.0: 2 * (3.0 - 2) = 2.0
+update: w_new = 0.0 - 0.1 * (-4.0) = 0.4
+chain rule: dL/dw = 2.0 * 3.0 = 6.0
+slopes: dL/dp = -6.0, dL/dw2 = -18.0, dL/db2 = -6.0, dL/da = -6.0, dL/dw1 = -12.0, dL/db1 = -6.0
+update with learning rate 0.01: w1 = 1.12, b1 = 1.06, w2 = 1.18, b2 = 0.06
+after the update: a = 3.30, p = 3.954, loss = 4.19 (it was 9.0)
+slopes p - y: [-0.341, 0.242, 0.099]
+loss = -ln(p of the right class) = -ln(0.659) = 0.417; a probability of 1 gives 0.0
 ```
 
 The same text is saved in `data/expected_output/worked_examples.txt`.

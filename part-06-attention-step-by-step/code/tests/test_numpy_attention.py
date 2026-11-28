@@ -60,5 +60,5 @@ def test_worked_examples_print_the_video_numbers():
                      "768 x 768 per table = 589,824 numbers each", "scores q.k = [1*1 + 0*0, 1*0 + 0*1, 1*1 + 0*1] = [1, 0, 1]", "divide by sqrt(2) = 1.4142: [0.7071, 0.0, 0.7071]",
                      "weights = exp / sum = [0.4011, 0.1978, 0.4011]  -> [40, 20, 40] percent, total 100 percent",
                      "[1.2033, 0.7967]", "row 3: weights [0.2483, 0.2483, 0.5035]", "weights [0.3302, 0.6698]",
-                     "n = 100,000: 100,000 x 100,000 = 10,000,000,000 scores", "= 4.1036 / 1.8711 = 2.1932"):
+                     "n = 100,000: 100,000 x 100,000 = 10,000,000,000 scores", "= 4.1036 / 1.8711 = 2.1932", "= [0.0, 0.7071, -inf]", "gives 1 x 2: [1.2, 0.8]"):
         assert expected in out, expected

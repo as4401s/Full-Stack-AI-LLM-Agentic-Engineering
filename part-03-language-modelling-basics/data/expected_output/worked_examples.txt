@@ -39,12 +39,16 @@ the appears 6 times; the words after it: {'nurse': 2, 'chart': 2, 'patient': 1, 
   perplexity = e^1.213 = 3.364   (check: 128 to the power 1/4 = 3.364)
   a loss of 2.0 means perplexity e^2.0 = 7.389 equally likely choices
   a blind guess among 10 words: loss ln(10) = 2.303, perplexity 10.0
+  the toy sentence in logs: ln 1 + ln(1/3) + ln(1/2) + ln 1 + ln(1/3) + ln 1 = -2.890; e^-2.890 = 0.0556 (the product 1/18)
   the toy sentence: six steps, average loss 0.4817, perplexity 1.619
 == 7. Sampling from the scores [2.0, 1.0, 0.1] for checks, greets, reads
   greedy picks the highest score: index 0 (checks)
   temperature 1.0: scores / 1.0 = [2.0, 1.0, 0.1] -> probabilities [0.659, 0.242, 0.099]
+      e of each: [7.4, 2.7, 1.1]  total 11.2  (each share = e / total)
   temperature 0.5: scores / 0.5 = [4.0, 2.0, 0.2] -> probabilities [0.864, 0.117, 0.019]
+      e of each: [54.6, 7.4, 1.2]  total 63.2  (each share = e / total)
   temperature 2.0: scores / 2.0 = [1.0, 0.5, 0.05] -> probabilities [0.502, 0.304, 0.194]
+      e of each: [2.7, 1.6, 1.1]  total 5.4  (each share = e / total)
   top-k with k=2 at temperature 1: [0.731, 0.269, 0.0]
   top-p with p=0.9 at temperature 1: [0.731, 0.269, 0.0] (the first two words already cover 0.901 )
   top-p 0.9 when the model is sure   [0.95, 0.03, 0.02] -> [1.0, 0.0, 0.0]

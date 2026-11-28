@@ -106,6 +106,8 @@ def cross_entropy_and_perplexity():
     print(f"  a loss of 2.0 means perplexity e^2.0 = {r(math.exp(2.0))} equally likely choices")
     print(f"  a blind guess among 10 words: loss ln(10) = {r(math.log(10))}, perplexity {r(math.exp(math.log(10)))}")
     toy_probs = [1, 1 / 3, 1 / 2, 1, 1 / 3, 1]
+    log_sum = sum(math.log(p) for p in toy_probs)                   # the log of a product is the sum of the logs
+    print(f"  the toy sentence in logs: ln 1 + ln(1/3) + ln(1/2) + ln 1 + ln(1/3) + ln 1 = {log_sum:.3f}; e^{log_sum:.3f} = {r(math.exp(log_sum), 4)} (the product 1/18)")
     toy_mean = sum(-math.log(p) for p in toy_probs) / len(toy_probs)
     print(f"  the toy sentence: six steps, average loss {r(toy_mean, 4)}, perplexity {r(math.exp(toy_mean))}")
 
@@ -117,6 +119,8 @@ def sampling():
     print("  greedy picks the highest score: index", int(np.argmax(logits)), "(checks)")
     for t in (1.0, 0.5, 2.0):
         print(f"  temperature {t}: scores / {t} =", [r(x / t, 2) for x in logits], "-> probabilities", [r(p) for p in softmax(logits, t)])
+        exps = [math.exp(x / t) for x in logits]
+        print(f"      e of each: {[r(e, 1) for e in exps]}  total {r(sum(exps), 1)}  (each share = e / total)")
     base = softmax(logits)
     print("  top-k with k=2 at temperature 1:", [r(p) for p in top_k_filter(base, 2)])
     print("  top-p with p=0.9 at temperature 1:", [r(p) for p in top_p_filter(base, 0.9)],

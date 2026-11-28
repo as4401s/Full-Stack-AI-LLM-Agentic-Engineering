@@ -2,7 +2,8 @@
 
 What it does: repeats the by-hand examples from the video one by one: counting parameters, one layer, gradient descent on one
 parameter (and a learning rate that is too big), the backpropagation example, softmax and cross-entropy, momentum,
-dropout, the warmup-then-cosine schedule and rounding to bfloat16.
+dropout, the warmup-then-cosine schedule and rounding to bfloat16, plus the "in symbols" slides: slope, update step,
+chain rule, backward pass with its update, and the softmax slope p - y.
 What it needs: only Python 3.12 or newer.
 What to expect: the numbers printed below, the same ones shown on the slides (see the part README).
 Run it: python worked_examples.py
@@ -106,6 +107,49 @@ def precision():
     print(f"pi in bfloat16 = {bfloat16(math.pi)}, 1.001 in bfloat16 = {bfloat16(1.001)}, 1000.7 in bfloat16 = {bfloat16(1000.7)}")
 
 
+def symbols_slope_and_update():
+    """The slope of L(w) = (w - 2) ** 2 at three points, and one update step with learning rate 0.1."""
+    for w in (0.0, 2.0, 3.0):
+        print(f"slope at w = {w}: 2 * ({w} - 2) = {2 * (w - 2)}")
+    w_old, lr = 0.0, 0.1
+    slope = 2 * (w_old - 2)
+    print(f"update: w_new = {w_old} - {lr} * ({slope}) = {w_old - lr * slope}")
+
+
+def symbols_chain_rule():
+    """The chain rule as one multiplication: dL/dw = dL/dp * dp/dw (the soup picture: 2 * 3 = 6)."""
+    d_loss_d_p, d_p_d_w = 2.0, 3.0
+    print(f"chain rule: dL/dw = {d_loss_d_p} * {d_p_d_w} = {d_loss_d_p * d_p_d_w}")
+
+
+def symbols_backward_and_update(lr: float = 0.01):
+    """The backward pass of the worked network in symbols, then one update of all four parameters."""
+    x, t = 2.0, 6.0
+    w1, b1, w2, b2 = 1.0, 1.0, 1.0, 0.0
+    a = max(0.0, w1 * x + b1)
+    p = w2 * a + b2
+    d_p = 2 * (p - t)                                     # dL/dp = 2 (p - t)
+    d_w2, d_b2 = d_p * a, d_p                             # the slopes of the last layer
+    d_a = d_p * w2                                        # pass the slope back through w2
+    d_w1, d_b1 = d_a * x, d_a                             # the slopes of the first layer (ReLU is on, so it passes 1)
+    print(f"slopes: dL/dp = {d_p}, dL/dw2 = {d_w2}, dL/db2 = {d_b2}, dL/da = {d_a}, dL/dw1 = {d_w1}, dL/db1 = {d_b1}")
+    w1, b1, w2, b2 = (w1 - lr * d_w1, b1 - lr * d_b1, w2 - lr * d_w2, b2 - lr * d_b2)
+    print(f"update with learning rate {lr}: w1 = {w1:.2f}, b1 = {b1:.2f}, w2 = {w2:.2f}, b2 = {b2:.2f}")
+    a = max(0.0, w1 * x + b1)
+    p = w2 * a + b2
+    print(f"after the update: a = {a:.2f}, p = {p:.3f}, loss = {(p - t) ** 2:.2f} (it was {(3.0 - t) ** 2})")
+
+
+def symbols_softmax_gradient():
+    """The slope of softmax plus cross-entropy is simply p - y (probabilities minus the one-hot target)."""
+    scores = [2.0, 1.0, 0.1]
+    exps = [math.exp(s) for s in scores]
+    probs = [e / sum(exps) for e in exps]
+    target = [1.0, 0.0, 0.0]
+    print("slopes p - y:", [round(p - y, 3) for p, y in zip(probs, target)])
+    print(f"loss = -ln(p of the right class) = -ln({probs[0]:.3f}) = {-math.log(probs[0]):.3f}; a probability of 1 gives {0.0 - math.log(1.0)}")
+
+
 if __name__ == "__main__":
     parameters()
     layer()
@@ -118,3 +162,7 @@ if __name__ == "__main__":
     weight_decay()
     schedule()
     precision()
+    symbols_slope_and_update()
+    symbols_chain_rule()
+    symbols_backward_and_update()
+    symbols_softmax_gradient()
