@@ -1,6 +1,6 @@
 # Video 1 - Python engineering for AI
 
-Video: https://youtu.be/lRv88z2V2A8
+Video: https://youtu.be/JeNuAwheIJ8
 
 Article: https://arjun-sarkar786.medium.com/1-full-stack-ai-llm-agentic-engineering-python-engineering-for-ai-662ed14f7f79
 
