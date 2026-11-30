@@ -1,6 +1,6 @@
 # Video 2 - Deep learning refresher with PyTorch
 
-Video: https://youtu.be/e0mwSxGs-Zs
+Video: https://youtu.be/vaJwCRNTbYA
 
 Article: https://arjun-sarkar786.medium.com/2-full-stack-ai-llm-agentic-engineering-deep-learning-refresher-with-pytorch-a0062204d29f
 
