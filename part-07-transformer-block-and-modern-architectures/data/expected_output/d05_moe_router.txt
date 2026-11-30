@@ -1,0 +1,10 @@
+4 experts, each token uses its best 2
+  token 0: expert 0 (0.6740), expert 1 (0.3260)   shares add up to 1
+  token 1: expert 3 (0.5246), expert 1 (0.4754)   shares add up to 1
+  token 2: expert 2 (0.6152), expert 3 (0.3848)   shares add up to 1
+  token 3: expert 0 (0.5746), expert 3 (0.4254)   shares add up to 1
+  token 4: expert 0 (0.6436), expert 2 (0.3564)   shares add up to 1
+  token 5: expert 0 (0.7154), expert 3 (0.2846)   shares add up to 1
+token 0 by hand: share x answer of the first expert + share x answer of the second, manual blend identical: True
+learned numbers: total 4,672 (router 64 + 4 experts x 1,152)
+learned numbers used by one token: 2,368  (50.7 percent of the total)

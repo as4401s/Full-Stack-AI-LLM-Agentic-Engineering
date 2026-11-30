@@ -1,0 +1,9 @@
+lab_config  (llama, d_model 1,024, 24 blocks)
+  one block: attention 4,194,304, feed-forward 8,650,752, normalization 2,048  -> 12,847,104
+  token embedding               32,768,000    8.8 %
+  blocks                       308,330,496   82.5 %
+  final normalization                1,024    0.0 %
+  output table                  32,768,000    8.8 %
+  TOTAL                        373,867,520
+saved keys and values with 16 key-value heads: 98,304 bytes per token, 384 MiB for 4,096 tokens
+with 4 key-value heads: 24,576 bytes per token, 96 MiB for 4,096 tokens (4 times smaller); total learned numbers 336,118,784

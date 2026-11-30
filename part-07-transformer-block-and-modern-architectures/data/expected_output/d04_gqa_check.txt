@@ -1,0 +1,7 @@
+4 query heads, 2 key-value heads: each shared head serves 2 query heads
+same output as ordinary multi-head attention with copied tables: True
+largest weight above the diagonal: 0.0; largest row-sum error: 1.2e-07
+memory of the saved keys and values at Mistral-7B sizes (32 blocks, head size 128, bf16):
+  multi-head, 32 kv heads       524,288 bytes per token, 16.00 GiB for 32,768 tokens
+  grouped-query, 8 kv heads     131,072 bytes per token,  4.00 GiB for 32,768 tokens
+  multi-query, 1 kv head         16,384 bytes per token,  0.50 GiB for 32,768 tokens

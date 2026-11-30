@@ -1,0 +1,1 @@
+{"same_output":true,"bytes_per_token":{"multi-head, 32 kv heads":524288,"grouped-query, 8 kv heads":131072,"multi-query, 1 kv head":16384}}

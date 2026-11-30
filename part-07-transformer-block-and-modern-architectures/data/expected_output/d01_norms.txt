@@ -1,0 +1,8 @@
+input                     [1.0, 2.0, 3.0, 4.0]
+our LayerNorm             [-1.3416, -0.4472, 0.4472, 1.3416]
+torch.nn.LayerNorm        [-1.3416, -0.4472, 0.4472, 1.3416]
+our RMSNorm               [0.3651, 0.7303, 1.0954, 1.4606]
+torch.nn.RMSNorm          [0.3651, 0.7303, 1.0954, 1.4606]
+largest difference, LayerNorm: 0.00e+00   RMSNorm: 0.00e+00
+RMSNorm of 10 x input     [0.3651, 0.7303, 1.0954, 1.4606] (the same output: the size of the input is removed)
+mean square of the RMSNorm output: 1.0000

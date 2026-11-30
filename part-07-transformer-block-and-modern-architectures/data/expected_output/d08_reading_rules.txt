@@ -1,0 +1,29 @@
+GPT (left to right), 4 tokens: 10 of 16 cells
+    X . . .
+    X X . .
+    X X X .
+    X X X X
+BERT (both ways), 4 tokens: 16 of 16 cells
+    X X X X
+    X X X X
+    X X X X
+    X X X X
+T5: encoder 4x4 = 16, decoder 3 tokens left to right = 6, cross-attention 3x4 = 12; total 34
+  decoder
+    X . .
+    X X .
+    X X X
+  cross-attention (decoder rows read encoder columns)
+    X X X X
+    X X X X
+    X X X X
+sliding window of 3 on 8 tokens: 21 of 36 left-to-right cells
+    X . . . . . . .
+    X X . . . . . .
+    X X X . . . . .
+    . X X X . . . .
+    . . X X X . . .
+    . . . X X X . .
+    . . . . X X X .
+    . . . . . X X X
+32,768 tokens: full left-to-right 536,887,296 cells; window of 4,096 125,831,168 cells

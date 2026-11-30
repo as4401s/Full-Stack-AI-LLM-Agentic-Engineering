@@ -1,0 +1,28 @@
+mistral_7b_v0.1  (llama, d_model 4,096, 32 blocks)
+  one block: attention 41,943,040, feed-forward 176,160,768, normalization 8,192  -> 218,112,000
+  token embedding              131,072,000    1.8 %
+  blocks                     6,979,584,000   96.4 %
+  final normalization                4,096    0.0 %
+  output table                 131,072,000    1.8 %
+  TOTAL                      7,241,732,096
+
+mixtral_8x7b_v0.1  (mixtral, d_model 4,096, 32 blocks)
+  one block: attention 41,943,040, feed-forward 1,409,318,912, normalization 8,192  -> 1,451,270,144
+  token embedding              131,072,000    0.3 %
+  blocks                    46,440,644,608   99.4 %
+  final normalization                4,096    0.0 %
+  output table                 131,072,000    0.3 %
+  TOTAL                     46,702,792,704
+  ACTIVE per token          12,879,925,248   27.6 % of the total
+
+gpt2_small  (gpt2, d_model 768, 12 blocks)
+  one block: attention 2,362,368, feed-forward 4,722,432, normalization 3,072  -> 7,087,872
+  token embedding               38,597,376   31.0 %
+  position embedding               786,432    0.6 %
+  blocks                        85,054,464   68.3 %
+  final normalization                1,536    0.0 %
+  output table                           0    0.0 %
+  TOTAL                        124,439,808
+
+live config.json against the saved copy: 11 of 11 size fields identical
+live total = 7,241,732,096

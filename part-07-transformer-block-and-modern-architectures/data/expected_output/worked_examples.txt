@@ -1,0 +1,91 @@
+$ uv run python worked_examples.py
+== 1. The shared notebook (the residual stream)
+  the notebook starts as the token vector: [1.0, 2.0, 3.0, 4.0]
+  + note of block 1 attention: [0.5, -0.5, 0.0, 1.0]  -> notebook [1.5, 1.5, 3.0, 5.0]
+  + note of block 1 feed-forward: [-1.0, 0.5, 0.5, 0.0]  -> notebook [0.5, 2.0, 3.5, 5.0]
+  + note of block 2 attention: [0.25, 0.25, -0.5, 0.5]  -> notebook [0.75, 2.25, 3.0, 5.5]
+  + note of block 2 feed-forward: [0.0, -0.25, 0.25, 0.5]  -> notebook [0.75, 2.0, 3.25, 6.0]
+  new notebook = old notebook + note, so the first line of the notebook stays readable all the way
+  the slope of x + f(x) is 1 + f'(x): even when f'(x) = 0 the signal passes with factor 1.0
+  without the shared notebook, a factor 0.9 per layer over 32 layers leaves 0.9^32 = 0.0343 of the signal
+
+== 2. LayerNorm versus RMSNorm on [1, 2, 3, 4]
+  LayerNorm: mean = 2.5, centred = [-1.5, -0.5, 0.5, 1.5], variance = 1.25, standard deviation = 1.1180
+             output = centred / 1.1180 = [-1.3416, -0.4472, 0.4472, 1.3416]
+  RMSNorm:   mean of squares = (1 + 4 + 9 + 16) / 4 = 7.5, RMS = sqrt(7.5) = 2.7386
+             output = x / 2.7386 = [0.3651, 0.7303, 1.0954, 1.4606]
+  the mean square of the RMSNorm output is 1.0000: the typical size is 1
+  ten times bigger input [10, 20, 30, 40] gives the same output: [0.3651, 0.7303, 1.0954, 1.4606]
+  RMSNorm skips the subtraction of the mean: one step less, and in practice just as steady
+
+== 3. The feed-forward network: SwiGLU as a dimmer switch
+  SiLU(z) = z * sigmoid(z), a smooth dimmer:
+       z    sigmoid(z)    SiLU(z)
+    -4.0       0.0180    -0.0719
+    -2.0       0.1192    -0.2384
+     0.0       0.5000     0.0000
+     1.0       0.7311     0.7311
+     2.0       0.8808     1.7616
+     4.0       0.9820     3.9281
+  token vector x = [1.0, 2.0]; three hidden slots
+  gate input  x.gate = [1.0, 2.0, -2.0]  -> SiLU = [0.7311, 1.7616, -0.2384]   (the third dimmer is almost closed)
+  up signal   x.up   = [3.0, 1.0, 5.0]
+  gate times up      = [2.1932, 1.7616, -1.192]
+  down table gives the new note = [1.0011, 0.5696]
+  tables of an older network with width 4d, d = 768: 2 x 768 x 3072 = 4,718,592
+  SwiGLU with width 8d/3 = 2048: 3 x 768 x 2048 = 4,718,592  (both are 8 x d^2 = 4,718,592)
+
+== 4. Rounds of discussion: GPT, BERT, T5 and the sliding window
+  GPT (decoder-only, left to right), 4 tokens: 1 + 2 + 3 + 4 = 10 of 16 cells
+  BERT (encoder-only, reads both ways), 4 tokens: every cell = 16 of 16
+  T5 (encoder-decoder), 4 source tokens and 3 output tokens: encoder 16 + decoder 6 + cross-attention 12 = 34 cells
+  sliding window of 3 on 8 tokens: 21 cells instead of 36 for the full left-to-right rule
+  32,768 tokens with a window of 4,096 (the value in the Mistral-7B config): 125,831,168 cells instead of 536,887,296  (4.27 times fewer)
+
+== 5. Multi-head, grouped-query and multi-query attention (Mistral-7B sizes)
+  32 query heads, 8 key-value heads, 128 numbers per head, 32 blocks
+  each key-value head is shared by 4 query heads: kv head 0 serves query heads [0, 1, 2, 3], kv head 7 serves [28, 29, 30, 31]
+  memory for the saved keys and values of ONE token (2 for k and v x blocks x kv heads x head size x 2 bytes in bf16):
+    multi-head (32 kv heads)      524,288 bytes per token =   512 KiB; 32,768 tokens = 16.00 GiB;     1x smaller than multi-head
+    grouped-query (8 kv heads)    131,072 bytes per token =   128 KiB; 32,768 tokens =  4.00 GiB;     4x smaller than multi-head
+    multi-query (1 kv head)        16,384 bytes per token =    16 KiB; 32,768 tokens =  0.50 GiB;    32x smaller than multi-head
+  attention tables of one block: multi-head 67,108,864 vs grouped-query 41,943,040  (the k and v tables shrink 4 times)
+  over 32 blocks the grouped-query version holds 805,306,368 fewer learned numbers
+  think slide: 32 / 8 = 4, so 8 shared key-value heads need a quarter of the memory of 32
+
+== 6. Mixture of experts: the router, total and active
+  router scores for one token over 4 experts: [2.0, 0.5, 1.0, -1.0]
+  top 2 experts: [0, 2] with scores [2.0, 1.0]
+  softmax over the two scores: e^2 = 7.3891, e^1 = 2.7183, shares = [0.7311, 0.2689]  (add up to 1)
+  expert 0 answers [1.0, 0.0], expert 2 answers [0.0, 2.0]; blend = 0.7311 x [1.0, 0.0] + 0.2689 x [0.0, 2.0] = [0.7311, 0.5379]
+  Mixtral-8x7B: one expert = 3 x 4,096 x 14,336 = 176,160,768 numbers; 8 experts = 1,409,286,144 in each block
+  total learned numbers  = 46,702,792,704  (about 46.7 billion)
+  active for one token   = 12,879,925,248  (about 12.9 billion, only 2 of 8 experts per block)
+  active share = 27.6 percent of the total
+
+== 7. Pictures and sound as tokens (overview)
+  a 224 x 224 picture cut into 16 x 16 patches: 14 x 14 = 196 patches = 196 tokens
+  one patch holds 16 x 16 x 3 colours = 768 numbers; a table maps them to the width of the notebook
+  30 seconds of sound at 100 frames per second: 3,000 frames; a convolution with stride 2 halves it: 1,500 tokens
+
+== 8. Counting parameters
+  attention: 4 tables of d x d = 4 x 768^2 = 2,359,296
+  feed-forward: 8 x d^2 = 4,718,592
+  one block: 12 x 768^2 = 12 x 589,824 = 7,077,888  (about 7.1 million)
+  12 blocks: 12 x 7,077,888 = 84,934,656  (about 85 million) before the embeddings
+  token embedding 50,257 x 768 = 38,597,376; positions 1,024 x 768 = 786,432
+  estimate for the whole model: 124,318,464
+  GPT-2 small counted exactly from its config (with biases and norms): 124,439,808  (the estimate is 0.10 percent short)
+  Mistral-7B-v0.1 from its config.json: one block = attention 41,943,040 + feed-forward 176,160,768 + norms 8,192 = 218,112,000
+    32 blocks = 6,979,584,000;  embedding 131,072,000;  output table 131,072,000;  final norm 4,096
+    total = 7,241,732,096  (7.24 billion); the 32 blocks hold 96.4 percent of it
+    one block = 13.00 x d^2 (12 x d^2 is the rule for plain multi-head attention and a 4d feed-forward network)
+
+== 9. Pause and try it: the answers
+  RMSNorm of [3, 4]: mean of squares = (9 + 16) / 2 = 12.5, RMS = sqrt(12.5) = 3.5355, output = [0.8485, 1.1314]
+  8 shared key-value heads against 32: 32 / 8 = 4 times less memory for the saved keys and values
+  d = 512, 6 blocks: 12 x 512^2 = 3,145,728 per block, 6 blocks = 18,874,368  (about 18.9 million)
+  router scores [2, 0.5, 1, -1] with top 1 instead of top 2: expert 0 gets share 1 (softmax over a single score is 1)
+  lab config (d 1,024, 24 blocks, 16 heads): one block = 4,194,304 + 8,650,752 + 2,048 = 12,847,104
+    blocks 308,330,496; embedding 32,768,000; output table 32,768,000; total 373,867,520 (the blocks hold 82.5 percent)
+[exit 0]

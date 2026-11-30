@@ -1,0 +1,22 @@
+[project]
+name = "block-lab"
+version = "0.1.0"
+description = "Lesson 7: the Transformer block and modern architectures - residual stream, RMSNorm, SwiGLU, grouped-query attention, a mixture of experts, a small GPT and a parameter counter"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",              # the by-hand calculations
+    "torch>=2.5",              # the block, the GPT, the mixture of experts and the checks against PyTorch's own normalizations
+    "huggingface_hub>=0.26",   # downloads one small file: the live Mistral-7B config.json (optional: the demo carries on without it)
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",               # test runner
+]
+
+[tool.uv]
+package = false               # an application, not a library: run it from this folder
+
+[tool.pytest.ini_options]
+pythonpath = ["."]            # lets the tests import the block_lab package from this folder
+testpaths = ["tests"]

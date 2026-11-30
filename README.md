@@ -21,6 +21,7 @@ Only code lives here: no slides, animations, images or videos.
 | 4 | Tokenization | [part-04-tokenization](part-04-tokenization) | Medium article: link added when published |
 | 5 | Embeddings and positions | [part-05-embeddings-and-positions](part-05-embeddings-and-positions) | Medium article: link added when published |
 | 6 | Attention, step by step | [part-06-attention-step-by-step](part-06-attention-step-by-step) | Medium article: link added when published |
+| 7 | The Transformer block and modern architectures | [part-07-transformer-block-and-modern-architectures](part-07-transformer-block-and-modern-architectures) | Medium article: link added when published |
 
 More folders are added as each video is released.
 

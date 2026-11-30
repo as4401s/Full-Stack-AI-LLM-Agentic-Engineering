@@ -1,0 +1,11 @@
+notebook shape in and out: (1, 6, 32) -> (1, 6, 32)
+new notebook = old notebook + attention note + feed-forward note, identical: True
+typical size (RMS) of the notebook: start 0.965
+  after block 1: 1.000
+  after block 2: 1.022
+  after block 3: 1.074
+  after block 4: 1.092
+  after block 5: 1.118
+  after block 6: 1.187
+  after block 7: 1.237
+  after block 8: 1.313

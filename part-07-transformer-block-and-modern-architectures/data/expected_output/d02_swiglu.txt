@@ -1,0 +1,7 @@
+token vector x               [1.0, 2.0]
+gate after SiLU (dimmers)    [0.7311, 1.7616, -0.2384]
+up signal                    [3.0, 1.0, 5.0]
+gate times up                [2.1932, 1.7616, -1.192]
+new note (after down table)  [1.0011, 0.5696]
+SwiGLU, d = 768, width 2,048 (3 tables): 4,718,592 numbers
+older network, width 3,072 (2 tables) : 4,718,592 numbers

@@ -1,0 +1,9 @@
+vocabulary: 19 characters; d_model 48, 2 blocks, 4 query heads, 2 key-value heads
+learned numbers, counted in the model: 54,288
+learned numbers, from the formula + position table (32 x 48 = 1,536): 54,288   equal: True
+peek test (change the last token: earlier outputs stay, the last one moves) passed: True
+  step   0  loss 3.1371
+  step 100  loss 0.0970
+  step 200  loss 0.0550
+  step 300  loss 0.0380
+prompt 'the animal ' -> 'the animal stayed home because it was tired. '
