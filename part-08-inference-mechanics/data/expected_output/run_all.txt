@@ -1,0 +1,167 @@
+$ uv run python run_all.py
+prompt: 100 tokens, new tokens: 50
+prefill: 1 step with 100 positions, 19.3 ms in total, 0.193 ms for each position
+decode:  49 steps with 1 position each (49 positions), 0.487 ms for each step
+time to the first new token (the pause): 19.3 ms
+time between later tokens (the stream):  0.487 ms
+a position costs 2.5 times more time in decode than in prefill
+-- d01_prefill_decode finished in 0.5 s
+
+prompt 100 tokens, 50 new tokens
+without the cache (formula): 6,225 token passes
+with the cache (formula):    149 token passes
+counted by the model: 6,225 without the cache, 149 with the cache, same tokens: True
+the cache saves 41.8 times the work
+
+new tokens | without cache | with cache | times fewer
+        10 |         1,045 |        109 |         9.6
+        50 |         6,225 |        149 |        41.8
+       100 |        14,950 |        199 |        75.1
+       200 |        39,900 |        299 |       133.4
+       500 |       174,750 |        599 |       291.7
+-- d02_operation_counts finished in 0.6 s
+
+tiny GPT after 200 tokens: the cache holds 819,200 bytes; formula says 819,200; formula equals the real cache: True
+
+8B-style model: 32 blocks, 8 key-value heads, head size 128, 2 bytes per number
+  one token:                131,072 bytes = 128 KiB
+  one 8,192-token chat:     1,073,741,824 bytes = 1.000 GiB
+  context | cache for one conversation
+    1,024 |    0.12 GiB
+    8,192 |    1.00 GiB
+   32,768 |    4.00 GiB
+  131,072 |   16.00 GiB
+  with 32 key-value heads (no sharing) one 8,192-token chat needs 4.000 GiB: 4 times more
+free memory 40 GB / 1.0737 GB per chat = 37.25, so 37 whole conversations fit
+-- d03_kv_memory finished in 0.0 s
+
+prompt 64 tokens; best of 3 runs each
+new tokens | passes (no cache) | passes (cache) | seconds (no cache) | seconds (cache) | faster by
+        16 |             1,144 |             79 |              0.073 |           0.009 |     8.2 x
+        32 |             2,544 |             95 |              0.171 |           0.015 |    11.7 x
+        64 |             6,112 |            127 |              0.459 |           0.027 |    17.3 x
+       128 |            16,320 |            191 |              1.516 |           0.053 |    28.7 x
+       256 |            49,024 |            319 |              6.448 |           0.106 |    60.6 x
+same tokens both ways: True
+-- d04_timing finished in 27.0 s
+
+teaching GPU: 1 TB/s memory bandwidth, 100 TFLOPS; model: 8B numbers = 16 GB
+decode limit, weights only: 16 GB / 1 TB/s = 16.0 ms per token = 62.5 tokens per second
+plus the saved notes of one 8,192-token chat (1.000 GiB): 17.1 ms per token = 58.6 tokens per second
+
+memory bandwidth (TB/s) | tokens per second for one user (weights only)
+                    0.5 |     31.2
+                      1 |     62.5
+                      2 |    125.0
+                   3.35 |    209.4
+                      8 |    500.0
+
+prefill of a 1,000-token prompt: 2 x 8e+09 x 1,000 = 1.6e+13 operations / 1e+14 per second = 0.16 s
+TTFT (time to first token):        0.16 s
+TPOT (time per output token):      16.0 ms
+a 200-token answer takes:        0.16 + 199 x 16.0 ms = 3.34 s
+throughput of this one user:       200 / 3.34 = 59.8 tokens per second
+-- d05_bandwidth_speed finished in 0.0 s
+
+teaching GPU: 1 TB/s; weights 16 GB; notes of one 8,192-token chat 1.000 GiB; free memory 40 GB
+conversations | step time | tokens per second (GPU) | wait between tokens (user) | cost per token (1 user = 1.00)
+            1 |   17.1 ms |                    58.6 |                    17.1 ms |     1.00
+            2 |   18.1 ms |                   110.2 |                    18.1 ms |     0.53
+            4 |   20.3 ms |                   197.1 |                    20.3 ms |     0.30
+            8 |   24.6 ms |                   325.3 |                    24.6 ms |     0.18
+           16 |   33.2 ms |                   482.2 |                    33.2 ms |     0.12
+           32 |   50.4 ms |                   635.4 |                    50.4 ms |     0.09
+           37 |   55.7 ms |                   663.9 |                    55.7 ms |     0.09
+
+measured on this computer (one 4096 x 4096 matrix):
+vectors in the batch | milliseconds for the whole batch | milliseconds for each vector
+                   1 |                            0.448 |                       0.4482
+                   2 |                            2.728 |                       1.3641
+                   4 |                            2.738 |                       0.6846
+                   8 |                            1.388 |                       0.1734
+                  16 |                            1.398 |                       0.0874
+                  32 |                            1.422 |                       0.0444
+                  64 |                            1.587 |                       0.0248
+-- d06_batching finished in 0.1 s
+
+large model alone: 120 large passes (1 prefill + 119 one-token steps)
+speculative: drafter writes 4 tokens, the large model checks them in one pass
+same text: True
+speculative: 38 large passes (1 prefill + 37 checks); drafter passes: 164
+drafts checked 107, accepted 86: acceptance rate 0.804
+tokens per check: measured 3.22; formula with a = 0.80: 3.39
+
+acceptance rate a | tokens per large pass with k = 4 drafts: (1 - a^(k+1)) / (1 - a)
+              0.5 | 1.9375
+              0.6 | 2.3056
+              0.7 | 2.7731
+              0.8 | 3.3616
+              0.9 | 4.0951
+-- d07_speculative finished in 0.1 s
+
+by hand: scores [3.0, 1.0, 0.0, 2.0, -1.0] rule allows tokens [1, 2, 4]
+  shares over the allowed tokens: [0.0, 0.6652, 0.2447, 0.0, 0.09] (sum 1.0 )
+
+rule: '{"id": ' then 1 to 3 digits then '}'
+constrained output: {"id": 706}
+allowed tokens at each step: [1, 1, 1, 1, 1, 1, 1, 10, 11, 11, 1]
+over 20 prompts: constrained text has the shape 20 of 20 times; free text of the same length 0 of 20
+-- d08_constrained finished in 0.2 s
+
+decode speed 58.6 tokens per second = 17.1 ms for each token
+thinking tokens | seconds of thinking | extra notes in memory
+              0 |                 0.0 |              0.00 GiB
+            500 |                 8.5 |              0.06 GiB
+          2,000 |                34.1 |              0.24 GiB
+          8,000 |               136.6 |              0.98 GiB
+         32,000 |               546.4 |              3.91 GiB
+
+lab question: how many chats fit in 40 GB of free memory?
+  8,192 tokens                    1.000 GiB each -> 37 chats
+  8,192 + 4,000 thinking tokens   1.488 GiB each -> 25 chats
+  16,384 tokens                   2.000 GiB each -> 18 chats
+-- d09_thinking_budget finished in 0.0 s
+
+1. THE GENERATION LOOP: how many token positions go through the model
+   tiny example: prompt 4 tokens, 3 new tokens
+   without a cache every step repeats the whole text: 4 + 5 + 6 = 15 passes
+   with a cache: prefill 4 + 2 one-token steps = 6 passes
+   lesson example: prompt 100, new 50
+   without: 100 + 101 + ... + 149 = 50 x 100 + (0 + 1 + ... + 49) = 5,000 + 1,225 = 6,225
+   with:    100 + 49 = 149
+   the cache does 41.8 times less work
+
+2. KV-CACHE MEMORY: 2 x blocks x key-value heads x head size x tokens x bytes
+   one token: 2 x 32 x 8 x 128 x 2 = 131,072 bytes = 128 KiB
+   one 8,192-token chat: 131,072 x 8,192 = 1,073,741,824 bytes = 1.000 GiB
+   free memory 40 GB = 40,000,000,000 bytes; 40,000,000,000 / 1,073,741,824 = 37.25 -> 37 whole chats
+   with 32 key-value heads instead of 8 the cache is 4 times bigger: 4.0 GiB per chat
+
+3. DECODING SPEED: every new token reads all the weights once
+   16 GB / 1 TB per second = 16 ms per token -> 1 / 0.016 = 62.5 tokens per second (about 60)
+   add the saved notes of one 8,192-token chat: (16 GB + 1.074 GB) / 1 TB per second = 17.1 ms -> 58.6 tokens per second
+   prefill of 1,000 tokens: 2 x 8 billion x 1,000 = 1.6e13 operations / 1e14 per second = 0.16 s  (TTFT)
+   TPOT = 16 ms; a 200-token answer takes 0.16 + 199 x 0.016 = 3.34 s -> 59.8 tokens per second for this user
+
+4. BATCHING: step time = (weights + conversations x notes) / bandwidth
+    1 conversation: (16 GB + 1 x 1.074 GB) / 1 TB per second = 17.1 ms per step -> 58.6 tokens per second for the GPU
+   32 conversations: (16 GB + 32 x 1.074 GB) / 1 TB per second = 50.4 ms per step -> 635.4 tokens per second for the GPU
+   cost per token with 32 conversations: 0.09 of the cost with 1 (about 10.8 times cheaper); each user waits 50.4 ms instead of 17.1 ms
+
+5. SPECULATIVE DECODING: tokens from one large pass with acceptance a = 0.8 and k = 4 drafts
+   1 + a + a^2 + a^3 + a^4 = 1.0000 + 0.8000 + 0.6400 + 0.5120 + 0.4096 = 3.3616
+   closed form (1 - a^5) / (1 - a) = (1 - 0.32768) / 0.2 = 3.3616
+   so 100 tokens need about 29.7 large passes instead of 100
+
+6. GRAMMAR MASK: shares over the allowed tokens only
+   scores [3.0, 1.0, 0.0, 2.0, -1.0] - the rule allows tokens [1, 2, 4]
+   e^score of the allowed tokens: 2.7183, 1.0000, 0.3679; sum 4.0862
+   shares: token 1: 0.6652, token 2: 0.2447, token 4: 0.0900; every other token: 0
+   token 0 had the highest score (3) but the rule switches it off
+
+7. THINKING BUDGET: every thinking token is one decode step
+   2,000 thinking tokens x 17.1 ms = 34.1 s; extra notes 0.24 GiB
+   8,000 thinking tokens x 17.1 ms = 136.6 s; extra notes 0.98 GiB
+
+-- worked_examples finished
+[exit 0]

@@ -1,0 +1,7 @@
+by hand: scores [3.0, 1.0, 0.0, 2.0, -1.0] rule allows tokens [1, 2, 4]
+  shares over the allowed tokens: [0.0, 0.6652, 0.2447, 0.0, 0.09] (sum 1.0 )
+
+rule: '{"id": ' then 1 to 3 digits then '}'
+constrained output: {"id": 706}
+allowed tokens at each step: [1, 1, 1, 1, 1, 1, 1, 10, 11, 11, 1]
+over 20 prompts: constrained text has the shape 20 of 20 times; free text of the same length 0 of 20

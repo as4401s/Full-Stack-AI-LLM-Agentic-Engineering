@@ -1,0 +1,19 @@
+teaching GPU: 1 TB/s; weights 16 GB; notes of one 8,192-token chat 1.000 GiB; free memory 40 GB
+conversations | step time | tokens per second (GPU) | wait between tokens (user) | cost per token (1 user = 1.00)
+            1 |   17.1 ms |                    58.6 |                    17.1 ms |     1.00
+            2 |   18.1 ms |                   110.2 |                    18.1 ms |     0.53
+            4 |   20.3 ms |                   197.1 |                    20.3 ms |     0.30
+            8 |   24.6 ms |                   325.3 |                    24.6 ms |     0.18
+           16 |   33.2 ms |                   482.2 |                    33.2 ms |     0.12
+           32 |   50.4 ms |                   635.4 |                    50.4 ms |     0.09
+           37 |   55.7 ms |                   663.9 |                    55.7 ms |     0.09
+
+measured on this computer (one 4096 x 4096 matrix):
+vectors in the batch | milliseconds for the whole batch | milliseconds for each vector
+                   1 |                            0.448 |                       0.4482
+                   2 |                            2.728 |                       1.3641
+                   4 |                            2.738 |                       0.6846
+                   8 |                            1.388 |                       0.1734
+                  16 |                            1.398 |                       0.0874
+                  32 |                            1.422 |                       0.0444
+                  64 |                            1.587 |                       0.0248

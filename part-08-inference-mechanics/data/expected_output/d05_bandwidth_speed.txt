@@ -1,0 +1,16 @@
+teaching GPU: 1 TB/s memory bandwidth, 100 TFLOPS; model: 8B numbers = 16 GB
+decode limit, weights only: 16 GB / 1 TB/s = 16.0 ms per token = 62.5 tokens per second
+plus the saved notes of one 8,192-token chat (1.000 GiB): 17.1 ms per token = 58.6 tokens per second
+
+memory bandwidth (TB/s) | tokens per second for one user (weights only)
+                    0.5 |     31.2
+                      1 |     62.5
+                      2 |    125.0
+                   3.35 |    209.4
+                      8 |    500.0
+
+prefill of a 1,000-token prompt: 2 x 8e+09 x 1,000 = 1.6e+13 operations / 1e+14 per second = 0.16 s
+TTFT (time to first token):        0.16 s
+TPOT (time per output token):      16.0 ms
+a 200-token answer takes:        0.16 + 199 x 16.0 ms = 3.34 s
+throughput of this one user:       200 / 3.34 = 59.8 tokens per second

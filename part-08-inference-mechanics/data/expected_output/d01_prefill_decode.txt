@@ -1,0 +1,6 @@
+prompt: 100 tokens, new tokens: 50
+prefill: 1 step with 100 positions, 19.3 ms in total, 0.193 ms for each position
+decode:  49 steps with 1 position each (49 positions), 0.487 ms for each step
+time to the first new token (the pause): 19.3 ms
+time between later tokens (the stream):  0.487 ms
+a position costs 2.5 times more time in decode than in prefill

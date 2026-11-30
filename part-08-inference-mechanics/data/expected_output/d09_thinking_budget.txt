@@ -1,0 +1,12 @@
+decode speed 58.6 tokens per second = 17.1 ms for each token
+thinking tokens | seconds of thinking | extra notes in memory
+              0 |                 0.0 |              0.00 GiB
+            500 |                 8.5 |              0.06 GiB
+          2,000 |                34.1 |              0.24 GiB
+          8,000 |               136.6 |              0.98 GiB
+         32,000 |               546.4 |              3.91 GiB
+
+lab question: how many chats fit in 40 GB of free memory?
+  8,192 tokens                    1.000 GiB each -> 37 chats
+  8,192 + 4,000 thinking tokens   1.488 GiB each -> 25 chats
+  16,384 tokens                   2.000 GiB each -> 18 chats

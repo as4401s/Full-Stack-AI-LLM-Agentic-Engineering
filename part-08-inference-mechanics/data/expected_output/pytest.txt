@@ -1,0 +1,28 @@
+$ uv run pytest -v --no-header -p no:cacheprovider -p no:warnings
+============================= test session starts ==============================
+collecting ... collected 21 items
+
+tests/test_inference_lab.py::test_kv_bytes_per_token_and_per_chat PASSED [  4%]
+tests/test_inference_lab.py::test_forty_gb_holds_37_chats PASSED         [  9%]
+tests/test_inference_lab.py::test_real_cache_bytes_equal_the_formula PASSED [ 14%]
+tests/test_inference_lab.py::test_cache_gives_the_same_scores_as_recomputing PASSED [ 19%]
+tests/test_inference_lab.py::test_both_loops_write_the_same_tokens PASSED [ 23%]
+tests/test_inference_lab.py::test_token_passes_are_6225_and_149 PASSED   [ 28%]
+tests/test_inference_lab.py::test_calculator_prints_the_lesson_numbers PASSED [ 33%]
+tests/test_inference_lab.py::test_decode_speed_limit PASSED              [ 38%]
+tests/test_inference_lab.py::test_expected_tokens_formula PASSED         [ 42%]
+tests/test_inference_lab.py::test_speculative_text_equals_greedy_text[0.0] PASSED [ 47%]
+tests/test_inference_lab.py::test_speculative_text_equals_greedy_text[0.06] PASSED [ 52%]
+tests/test_inference_lab.py::test_mask_gives_zero_to_blocked_tokens PASSED [ 57%]
+tests/test_inference_lab.py::test_constrained_text_always_has_the_shape PASSED [ 61%]
+tests/test_inference_lab.py::test_thinking_seconds PASSED                [ 66%]
+tests/test_inference_lab.py::test_demo_output[demos.d02_operation_counts-6,225] PASSED [ 71%]
+tests/test_inference_lab.py::test_demo_output[demos.d03_kv_memory-37 whole conversations fit] PASSED [ 76%]
+tests/test_inference_lab.py::test_demo_output[demos.d05_bandwidth_speed-62.5 tokens per second] PASSED [ 80%]
+tests/test_inference_lab.py::test_demo_output[demos.d07_speculative-same text: True] PASSED [ 85%]
+tests/test_inference_lab.py::test_demo_output[demos.d08_constrained-20 of 20] PASSED [ 90%]
+tests/test_inference_lab.py::test_demo_output[demos.d09_thinking_budget-37 chats] PASSED [ 95%]
+tests/test_inference_lab.py::test_worked_examples_numbers PASSED         [100%]
+
+============================== 21 passed in 1.83s ==============================
+[exit 0]

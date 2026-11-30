@@ -1,0 +1,20 @@
+[project]
+name = "inference-lab"
+version = "0.1.0"
+description = "Lesson 8: inference mechanics - prefill and decode, the KV cache, KV-cache memory, bandwidth-bound decoding, batching, speculative decoding, constrained decoding and thinking budgets, with a GPU-memory calculator"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",              # the tiny GPT, the KV cache and the demos
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",               # test runner
+]
+
+[tool.uv]
+package = false               # an application, not a library: run it from this folder
+
+[tool.pytest.ini_options]
+pythonpath = ["."]            # lets the tests import inference_lab, generate and gpu_calc from this folder
+testpaths = ["tests"]

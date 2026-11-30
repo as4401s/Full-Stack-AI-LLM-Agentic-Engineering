@@ -1,0 +1,1 @@
+{"same":true,"cycles":37,"acceptance":0.8037,"formula_table":{"0.5":1.9375,"0.6":2.3056,"0.7":2.7731,"0.8":3.3616,"0.9":4.0951},"stats":{"cycles":37,"drafted":148,"tested":107,"accepted":86,"drafter_passes":164},"measured_tokens_per_pass":3.2162}

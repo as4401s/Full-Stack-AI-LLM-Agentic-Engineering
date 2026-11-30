@@ -1,0 +1,12 @@
+prompt 100 tokens, 50 new tokens
+without the cache (formula): 6,225 token passes
+with the cache (formula):    149 token passes
+counted by the model: 6,225 without the cache, 149 with the cache, same tokens: True
+the cache saves 41.8 times the work
+
+new tokens | without cache | with cache | times fewer
+        10 |         1,045 |        109 |         9.6
+        50 |         6,225 |        149 |        41.8
+       100 |        14,950 |        199 |        75.1
+       200 |        39,900 |        299 |       133.4
+       500 |       174,750 |        599 |       291.7

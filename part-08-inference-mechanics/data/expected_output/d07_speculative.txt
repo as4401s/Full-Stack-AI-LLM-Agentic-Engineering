@@ -1,0 +1,13 @@
+large model alone: 120 large passes (1 prefill + 119 one-token steps)
+speculative: drafter writes 4 tokens, the large model checks them in one pass
+same text: True
+speculative: 38 large passes (1 prefill + 37 checks); drafter passes: 164
+drafts checked 107, accepted 86: acceptance rate 0.804
+tokens per check: measured 3.22; formula with a = 0.80: 3.39
+
+acceptance rate a | tokens per large pass with k = 4 drafts: (1 - a^(k+1)) / (1 - a)
+              0.5 | 1.9375
+              0.6 | 2.3056
+              0.7 | 2.7731
+              0.8 | 3.3616
+              0.9 | 4.0951

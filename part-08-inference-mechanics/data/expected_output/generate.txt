@@ -1,0 +1,7 @@
+$ uv run python generate.py
+tiny GPT: 853,120 learned numbers, 4 blocks, prompt 64 tokens, 128 new tokens
+same tokens: True
+without the cache: 16,320 token passes, 1.522 s (11.89 ms for each new token)
+with the cache:    191 token passes, 0.052 s (0.40 ms for each new token)
+token passes: 85.4 times fewer with the cache; time: 29.4 times faster
+[exit 0]

@@ -1,0 +1,8 @@
+prompt 64 tokens; best of 3 runs each
+new tokens | passes (no cache) | passes (cache) | seconds (no cache) | seconds (cache) | faster by
+        16 |             1,144 |             79 |              0.073 |           0.009 |     8.2 x
+        32 |             2,544 |             95 |              0.171 |           0.015 |    11.7 x
+        64 |             6,112 |            127 |              0.459 |           0.027 |    17.3 x
+       128 |            16,320 |            191 |              1.516 |           0.053 |    28.7 x
+       256 |            49,024 |            319 |              6.448 |           0.106 |    60.6 x
+same tokens both ways: True

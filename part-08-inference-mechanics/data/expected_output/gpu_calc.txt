@@ -1,0 +1,7 @@
+$ uv run python gpu_calc.py --preset llama3-8b
+KV cache for one token:        131,072 bytes (128 KiB)
+KV cache for 8,192 tokens:     1.000 GiB
+free memory 40 GB holds:    37 conversations of 8,192 tokens
+weights 16 GB at 1 TB/s: at most 62.5 tokens per second for one user
+plus reading the saved notes of one conversation: at most 58.6 tokens per second
+[exit 0]

@@ -1,0 +1,12 @@
+tiny GPT after 200 tokens: the cache holds 819,200 bytes; formula says 819,200; formula equals the real cache: True
+
+8B-style model: 32 blocks, 8 key-value heads, head size 128, 2 bytes per number
+  one token:                131,072 bytes = 128 KiB
+  one 8,192-token chat:     1,073,741,824 bytes = 1.000 GiB
+  context | cache for one conversation
+    1,024 |    0.12 GiB
+    8,192 |    1.00 GiB
+   32,768 |    4.00 GiB
+  131,072 |   16.00 GiB
+  with 32 key-value heads (no sharing) one 8,192-token chat needs 4.000 GiB: 4 times more
+free memory 40 GB / 1.0737 GB per chat = 37.25, so 37 whole conversations fit

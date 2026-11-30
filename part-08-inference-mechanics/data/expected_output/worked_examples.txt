@@ -1,0 +1,43 @@
+$ uv run python worked_examples.py
+1. THE GENERATION LOOP: how many token positions go through the model
+   tiny example: prompt 4 tokens, 3 new tokens
+   without a cache every step repeats the whole text: 4 + 5 + 6 = 15 passes
+   with a cache: prefill 4 + 2 one-token steps = 6 passes
+   lesson example: prompt 100, new 50
+   without: 100 + 101 + ... + 149 = 50 x 100 + (0 + 1 + ... + 49) = 5,000 + 1,225 = 6,225
+   with:    100 + 49 = 149
+   the cache does 41.8 times less work
+
+2. KV-CACHE MEMORY: 2 x blocks x key-value heads x head size x tokens x bytes
+   one token: 2 x 32 x 8 x 128 x 2 = 131,072 bytes = 128 KiB
+   one 8,192-token chat: 131,072 x 8,192 = 1,073,741,824 bytes = 1.000 GiB
+   free memory 40 GB = 40,000,000,000 bytes; 40,000,000,000 / 1,073,741,824 = 37.25 -> 37 whole chats
+   with 32 key-value heads instead of 8 the cache is 4 times bigger: 4.0 GiB per chat
+
+3. DECODING SPEED: every new token reads all the weights once
+   16 GB / 1 TB per second = 16 ms per token -> 1 / 0.016 = 62.5 tokens per second (about 60)
+   add the saved notes of one 8,192-token chat: (16 GB + 1.074 GB) / 1 TB per second = 17.1 ms -> 58.6 tokens per second
+   prefill of 1,000 tokens: 2 x 8 billion x 1,000 = 1.6e13 operations / 1e14 per second = 0.16 s  (TTFT)
+   TPOT = 16 ms; a 200-token answer takes 0.16 + 199 x 0.016 = 3.34 s -> 59.8 tokens per second for this user
+
+4. BATCHING: step time = (weights + conversations x notes) / bandwidth
+    1 conversation: (16 GB + 1 x 1.074 GB) / 1 TB per second = 17.1 ms per step -> 58.6 tokens per second for the GPU
+   32 conversations: (16 GB + 32 x 1.074 GB) / 1 TB per second = 50.4 ms per step -> 635.4 tokens per second for the GPU
+   cost per token with 32 conversations: 0.09 of the cost with 1 (about 10.8 times cheaper); each user waits 50.4 ms instead of 17.1 ms
+
+5. SPECULATIVE DECODING: tokens from one large pass with acceptance a = 0.8 and k = 4 drafts
+   1 + a + a^2 + a^3 + a^4 = 1.0000 + 0.8000 + 0.6400 + 0.5120 + 0.4096 = 3.3616
+   closed form (1 - a^5) / (1 - a) = (1 - 0.32768) / 0.2 = 3.3616
+   so 100 tokens need about 29.7 large passes instead of 100
+
+6. GRAMMAR MASK: shares over the allowed tokens only
+   scores [3.0, 1.0, 0.0, 2.0, -1.0] - the rule allows tokens [1, 2, 4]
+   e^score of the allowed tokens: 2.7183, 1.0000, 0.3679; sum 4.0862
+   shares: token 1: 0.6652, token 2: 0.2447, token 4: 0.0900; every other token: 0
+   token 0 had the highest score (3) but the rule switches it off
+
+7. THINKING BUDGET: every thinking token is one decode step
+   2,000 thinking tokens x 17.1 ms = 34.1 s; extra notes 0.24 GiB
+   8,000 thinking tokens x 17.1 ms = 136.6 s; extra notes 0.98 GiB
+
+[exit 0]
