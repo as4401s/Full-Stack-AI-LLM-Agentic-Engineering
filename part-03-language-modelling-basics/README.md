@@ -1,6 +1,6 @@
 # Video 3 - Language modelling basics
 
-Video: [VIDEO LINK, to be added when the video is published]
+Video: https://youtu.be/v-gbSOzfej0
 
 **Learning goal:** see how a language model guesses the next word, and build two of them side by side on the same small text. First a model made only of counts, which shows the idea in its simplest form (probabilities, the chain rule, weighted dice, perplexity), then a small neural network that gives every word a short list of numbers (an embedding) and handles word pairings the counts never saw. Every chat assistant in this course is built on this one skill: guessing the next word, again and again. We finish with the dials that steer the writing (temperature, top-k, top-p) and the chat template that turns a conversation into one long text.
 
