@@ -24,6 +24,7 @@ Only code lives here: no slides, animations, images or videos.
 | 7 | The Transformer block and modern architectures | [part-07-transformer-block-and-modern-architectures](part-07-transformer-block-and-modern-architectures) | Medium article: link added when published |
 | 8 | Inference mechanics | [part-08-inference-mechanics](part-08-inference-mechanics) | Medium article: link added when published |
 | 9 | The pretraining data pipeline | [part-09-the-pretraining-data-pipeline](part-09-the-pretraining-data-pipeline) | Medium article: link added when published |
+| 10 | Write and pretrain a GPT | [part-10-write-and-pretrain-a-gpt](part-10-write-and-pretrain-a-gpt) | Medium article: link added when published |
 
 More folders are added as each video is released.
 

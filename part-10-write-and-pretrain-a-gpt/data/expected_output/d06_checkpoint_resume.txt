@@ -1,0 +1,12 @@
+run A: 200 steps in one go; final validation loss 4.010660
+run B, part 1: stopped after step 100; checkpoint written (3,295 KB: weights, optimizer memory, step, random states)
+run B, part 2: resumed from the checkpoint, ran steps 101 to 200; final validation loss 4.010660
+
+steps 101 to 200: 100 training losses compared; largest difference 0.00e+00
+final validation loss identical: True
+
+what the checkpoint holds:
+  model        32 tensors, 336,576 numbers (the weights)
+  opt          AdamW's two running averages for 31 tensors, 541,952 numbers (twice the size of the weights)
+  step         100   (the next step to run is step 101)
+  batcher_state, torch_rng   the random states, so the resumed run reads the same batches

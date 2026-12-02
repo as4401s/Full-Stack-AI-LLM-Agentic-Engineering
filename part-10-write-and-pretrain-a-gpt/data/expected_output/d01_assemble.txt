@@ -1,0 +1,34 @@
+the lab model: vocabulary 1025, window 64, width 64, 4 blocks, 4 heads, hidden 176
+
+learned numbers by part:
+  input table                    (1025, 64)     65,600
+  position table                   (64, 64)      4,096
+  block: attention qkv            (192, 64)     12,288
+  block: attention proj            (64, 64)      4,096
+  block: feed-forward gate        (176, 64)     11,264
+  block: feed-forward up          (176, 64)     11,264
+  block: feed-forward down        (64, 176)     11,264
+  block: two norms                  (2, 64)        128
+  all 4 blocks                                 201,216
+  final norm                          (64,)         64
+  output table                   (1025, 64)          0   (the input table again: counted once)
+
+real count     : 270,976
+formula count  : 270,976   (same: True)
+
+weight tying:
+  output table is the input table object: True  (same memory: True)
+  learned numbers tied 270,976  untied 336,576  saved 65,600 (19.5%)
+  after changing row 7 of the input table, row 7 of the output table changed too: True
+
+shapes in a forward pass:
+  ids (8, 64) -> scores (8, 64, 1025)   (batch, positions, one score per id)
+
+the first loss, before any learning:
+  mean loss over 20 batches = 6.9505   ln(1025) = 6.9324
+
+the bigger sizes (counted, not trained):
+  small_30m  width 384, 10 blocks, vocabulary 32,000: 30,384,000 learned numbers (formula 30,384,000); without tying 42,672,000
+             memory for the weights alone in float32: 122 MB
+  mid_50m    width 512, 10 blocks, vocabulary 32,000: 49,031,680 learned numbers (formula 49,031,680); without tying 65,415,680
+             memory for the weights alone in float32: 196 MB

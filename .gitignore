@@ -19,3 +19,7 @@ __pycache__/
 .pytest_cache/
 out/
 .DS_Store
+*.pt
+mlflow.db
+mlruns/
+runs/

@@ -1,0 +1,34 @@
+1. THE LEARNING-RATE PLAN (warmup, then cosine glide to one tenth of the peak)
+   video plan: peak 0.0006, warmup 500, 5000 steps
+     step 0: 1.20e-06   step 250: 3.01e-04   step 499: 6.00e-04   step 500: 6.00e-04   step 2750: 3.30e-04   step 4999: 6.00e-05
+   lab plan: peak 0.003, warmup 100, 5000 steps
+     step 0: 3.00e-05   step 50: 1.53e-03   step 99: 3.00e-03   step 100: 3.00e-03   step 2550: 1.65e-03   step 4999: 3.00e-04
+
+   the video plan as a chart (learning rate in units of 1e-4, against step):
+     6.00 |      *********                                             
+          |     *         *******                                      
+          |     *               ******                                 
+          |    *                     *****                             
+          |   **                          *****                        
+     2.67 |  *                                *****                    
+          |  *                                    ******               
+          | *                                          *******         
+          | *                                                 *********
+     0.00 |*                                                           
+          +------------------------------------------------------------
+           step 0                                      step 4950
+
+2. GRADIENT ACCUMULATION: 2 small batches of 8 windows (each loss divided by 2) against 1 batch of 16 windows
+   largest difference between the two gradients: 3.73e-09  (rounding only)  same: True
+
+3. GRADIENT CLIPPING on the real gradient of that batch
+   norm before clipping 0.5053; with a largest allowed norm of 0.1 the norm after is 0.1000  (factor 0.198 on every number)
+
+4. bf16: the forward pass in bfloat16, the weights in float32
+   weights dtype: torch.float32   scores dtype inside autocast: torch.bfloat16
+   loss float32 6.9521   loss bfloat16 6.9521   largest difference between the scores 0.0052
+   (bfloat16 keeps float32's range with fewer digits; one forward pass took 3.8 ms in float32 and 11.0 ms in bfloat16 on this CPU)
+
+5. THE TWO ADAMW GROUPS
+   decayed (tables and matrices)    22 tensors,  270,400 numbers, weight decay 0.1
+   not decayed (norm weights)        9 tensors,      576 numbers, weight decay 0.0

@@ -1,0 +1,53 @@
+model: 4 blocks, width 64, 1025 ids -> see demo 1 for the count
+recipe: AdamW (weight decay 0.1, betas (0.9, 0.95)), peak learning rate 0.003, warmup 100 steps, cosine decay to 0.0003, clip 1, 5000 steps
+batch: 8 windows x 2 accumulation steps x 64 ids = 1,024 ids per step
+data: 6,677 ids to train on, 742 ids held back; 0.025 training ids for every learned number (the rule of lesson 9 asks for 20)
+      one pass over the training ids takes 6.5 steps, so 5000 steps read them 767 times
+
+curves (every number is the loss on the same fixed windows each time):
+  step     lr        train loss   val loss   val web   val clinical   grad norm
+      0  0.00e+00      6.9469     6.9415    6.9455        6.9356          -
+     50  1.50e-03      5.7971     5.8834    5.8898        5.8738      0.506
+    100  3.00e-03      3.9754     4.4528    4.7963        3.9375      0.856
+    150  3.00e-03      2.2447     3.3569    4.4943        1.6508      0.839
+    200  3.00e-03      1.4165     3.2152    4.6640        1.0420      1.269
+    300  2.99e-03      0.4888     3.4061    5.4160        0.3914      1.354
+    500  2.96e-03      0.2392     4.2085    6.7982        0.3241      1.143
+   1000  2.78e-03      0.1614     4.8448    7.7878        0.4303      0.658
+   2000  2.12e-03      0.1149     5.0195    8.1230        0.3642      0.482
+   3000  1.27e-03      0.0838     5.0431    8.1553        0.3748      0.475
+   4000  5.69e-04      0.0682     4.9656    8.0039        0.4083      0.251
+   5000  3.00e-04      0.0585     4.8683    7.8521        0.3927      0.233
+
+best validation loss 3.2152 at step 200; at step 5000 it is 4.8683 while the training loss is 0.0585
+gap between validation and training loss at the end: 4.81
+
+chart: T = training loss, V = validation loss
+    7.00 |V                                                           
+         |                                                            
+         | V                                                          
+         |            VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+         | V    VVVVVV                                                
+         | T  VV                                                      
+    3.18 |  VVV                                                       
+         |  T                                                         
+         |                                                            
+         |  T                                                         
+         |   TT                                                       
+    0.00 |     TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+         +------------------------------------------------------------
+          step 0                                      step 5000
+
+samples of text after steps 0, 500 and 5000 (prompt 'The ', 60 new ids, temperature 0.8, top 40):
+  step    0 (validation loss 6.94): The ?mal lives? fileisf giraffe_ feetBIRBIPHON eee helpsom warm warm feedad hedgeh November A kn The medicines nurv as? orantooP foodentBna?eylephany Africaeaver world world Eur Eur where year March 1 record? grasslands place? ask
+  step  500 (validation loss 4.21): The Turtle lives in the Americas. It carries leaf pieces underground to grow a fungus. A worker ant is smaller than a finger ant is smallernail. /  /  / Colonies have a qu
+  step 5000 (validation loss 4.87): The rainforests of Central America. It eats insects such as crickets and flies. It has bright green skin, red eyes and orange feet. / By day it sleeps on a leaf with its eyes closed and its feet
+
+the same for the clinic-note prompt 'Patient ' at step 5000:
+  Patient job. The queen lays eggs that grow into larvae and then into adults. A leaf-cutter ant can carry a piece of leaf much heavier than itself. / If you would like to know more about the leaf-
+
+log files copied to data/results/main/ (5,000 training rows, 101 evaluation rows)
+
+MLflow experiment 'gpt-lab' (sqlite:///mlflow.db), runs so far:
+  main         evaluations logged 101   last validation loss 4.8683
+  open the web page with:  uv run mlflow ui --backend-store-uri sqlite:///mlflow.db

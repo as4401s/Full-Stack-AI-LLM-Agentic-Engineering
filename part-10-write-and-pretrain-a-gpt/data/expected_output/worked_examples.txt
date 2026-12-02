@@ -1,0 +1,64 @@
+1. THE FIRST LOSS: a model that knows nothing gives every id the chance 1/V, so the loss is ln(V)
+   our lab tokenizer  V =   1,025  ->  loss = ln(1025) = 6.9324
+   GPT-2              V =  50,257  ->  loss = ln(50257) = 10.8249
+   Llama 3            V = 128,256  ->  loss = ln(128256) = 11.7618
+
+2. LEARNED NUMBERS (parameters) and WEIGHT TYING
+   parts: input table V x d, position table T x d, per block 4 x d x d (attention) + 3 x d x h (feed-forward) + 2 x d (norms), final norm d
+   lab model (V 1,025, T 64, d 64, 4 blocks, h 176)
+      input table 1,025 x 64 = 65,600   everything else = 205,376
+      tied (one table): 270,976   untied (two tables): 336,576   tying saves 65,600 = 19.5% of the untied model
+   50M model (V 32,000, T 1,024, d 512, 10 blocks, h 1,408)
+      input table 32,000 x 512 = 16,384,000   everything else = 32,647,680
+      tied (one table): 49,031,680   untied (two tables): 65,415,680   tying saves 16,384,000 = 25.0% of the untied model
+
+3. EFFECTIVE BATCH SIZE
+   16 windows x 8 accumulation steps x 1,024 ids = 131,072 ids per optimizer step
+   to read 1,000,000,000 ids at 131,072 per step: 1,000,000,000 / 131,072 = 7,629.4 -> 7,630 steps
+   our lab: 8 windows x 2 accumulation steps x 64 ids = 1,024 ids per optimizer step
+
+4. LEARNING-RATE PLAN: peak 6e-4, warmup 500 steps, 5,000 steps in all, floor 6e-5 (one tenth of the peak)
+   climb:  lr = peak x (step + 1) / warmup          glide: lr = floor + 0.5 x (peak - floor) x (1 + cos(pi x progress))
+   step     0  (warmup         )  lr = 1.200e-06
+   step   249  (warmup         )  lr = 3.000e-04
+   step   499  (warmup         )  lr = 6.000e-04
+   step   500  (progress 0.000 )  lr = 6.000e-04
+   step  1625  (progress 0.250 )  lr = 5.209e-04
+   step  2750  (progress 0.500 )  lr = 3.300e-04
+   step  3875  (progress 0.750 )  lr = 1.391e-04
+   step  4999  (progress 1.000 )  lr = 6.000e-05
+
+5. GRADIENT CLIPPING (largest allowed norm 1.0)
+   gradient [3.0, 4.0]  norm = sqrt(3^2 + 4^2) = 5.0  factor = min(1, 1.0 / 5.0) = 0.2  ->  [0.6, 0.8]
+   gradient [0.3, 0.4]  norm = sqrt(0.3^2 + 0.4^2) = 0.5  factor = min(1, 1.0 / 0.5) = 1.0  ->  [0.3, 0.4]
+
+6. ONE ADAMW STEP (learning rate 0.1, beta1 0.9, beta2 0.95, weight decay 0.1, first step)
+   numbers [1.0, 2.0], gradients [0.5, -2.0]
+   m = (1 - 0.9) x g = [0.05, -0.2]    v = (1 - 0.95) x g^2 = [0.0125, 0.2]
+   corrected m = m / (1 - 0.9) = [0.5, -2.0]    corrected v = v / (1 - 0.95) = [0.25, 4.0]
+   update = m / (sqrt(v) + eps) = [1.0, -1.0]   (both are +1 or -1: a gradient 4 times bigger moves the number just as far)
+   new number = w x (1 - lr x wd) - lr x update = [0.89, 2.08]
+
+7. GRADIENT ACCUMULATION: 4 small batches of 2 examples = 1 batch of 8
+   one batch of 8: gradient = -79.2500
+   four batches of 2, each divided by 4: [-1.375, -9.125, -22.625, -46.125]  sum = -79.2500
+   same gradient: True   (we divide each small loss by 4 so the sum is an average, not 4 times too big)
+
+8. COMPUTE BUDGET: training FLOPs = 6 x parameters x tokens  (2 for the forward pass, 4 for the backward pass)
+   6 x 5e+07 x 1e+09 = 3e+17 FLOPs
+   at an effective 100 TFLOP/s: 3e+17 / 1e+14 = 3,000 s = 50 minutes
+   our lab: 6 x 270,976 x 5,120,000 = 8.32e+12 FLOPs
+
+9. MEMORY FOR TRAINING: weights 2 + gradients 2 + float32 master copy 4 + Adam m 4 + Adam v 4 = 16 bytes per parameter
+   50 million parameters                   0.8 GB in all,     0.8 GB on each GPU
+   7 billion parameters                  112.0 GB in all,   112.0 GB on each GPU
+   7 billion parameters over 8 GPUs      112.0 GB in all,    14.0 GB on each GPU
+
+10. DATA PARALLEL (DDP): two workers, two different batches, one averaged gradient
+   worker 1 gradient [0.2, -0.4], worker 2 gradient [0.6, 0.0] -> average [0.4, -0.2] (every worker applies this same average)
+   effective batch = 16 windows x 8 accumulation steps x 2 workers x 1,024 ids = 262,144 ids per optimizer step
+
+11. THE LAB DATA AGAINST THE 20-IDS-PER-PARAMETER RULE
+   ids per parameter we have: 6,677 / 270,976 = 0.025
+   ids the rule asks for: 20 x 270,976 = 5,419,520  (812 times more than we have)
+

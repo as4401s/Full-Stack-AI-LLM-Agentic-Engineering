@@ -1,0 +1,8 @@
+date_utc: 2026-12-02T16:08:25Z
+uv: uv 0.13.8
+python: 3.13.18
+torch: 2.8.0+cpu (CPU build, 4 threads)
+numpy: 2.5.5
+mlflow: 3.18.0
+pytest: 9.2.0
+cpu cores: 4

@@ -1,0 +1,24 @@
+[project]
+name = "gpt-lab"
+version = "0.1.0"
+description = "Lesson 10: write and pretrain a GPT - the model with weight tying, the AdamW recipe with warmup, cosine decay, clipping and gradient accumulation, loss curves, checkpoints and resume, the compute budget, one DDP run and MLflow logging, on the lesson 9 token shards"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",              # the by-hand calculations and the batches
+    "torch>=2.5,<2.9",         # the GPT and its training (the recorded run used 2.8.0 on a CPU; newer versions were not tried)
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",               # test runner
+]
+tracking = [
+    "mlflow>=3",               # optional: the run tracker used in the lab (uv sync --group tracking)
+]
+
+[tool.uv]
+package = false               # an application, not a library: run it from this folder
+
+[tool.pytest.ini_options]
+pythonpath = ["."]            # lets the tests import gpt_lab and the demos from this folder
+testpaths = ["tests"]

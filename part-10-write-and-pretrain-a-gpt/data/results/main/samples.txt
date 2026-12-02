@@ -1,0 +1,70 @@
+=== step 0  (validation loss 6.9415) ===
+--- prompt for web text ---
+The �mal lives� fileisf giraffe_ feetBIRBIPHON eee helpsom warm warm feedad hedgeh November A kn The medicines nurv as� orantooP foodentBna�eylephany Africaeaver world world Eur Eur where year March 1 record� grasslands place ask
+--- prompt for clinical text ---
+Patient �mal lives� fileisf giraffe_ feetBIRBIPHON eee helpsom warm warm feedad hedgeh November A kn The medicines nurv as� orantooP foodentBna�eylephany Africaeaver world world Eur Eur where year March 1 record� grasslands place ask
+=== step 500  (validation loss 4.2085) ===
+--- prompt for web text ---
+The Turtle lives in the Americas. It carries leaf pieces underground to grow a fungus. A worker ant is smaller than a finger ant is smallernail.
+
+
+Colonies have a qu
+--- prompt for clinical text ---
+Patient jobies are born with soft spines warmeres when they grow. Its back, squeezze of leaves often in a slimes long legs and a curva
+A hedgehog rolls into a busk and has a fungue
+=== step 1000  (validation loss 4.8448) ===
+--- prompt for web text ---
+The ice and cells.
+Many people enjoy watching the kangaroo, and careful watching is a good way to learn more about it.<|endoftext|>The barn owl lives in barns, forests and open farmland on most continents. It eats mice, v
+--- prompt for clinical text ---
+Patient joey is tiny and crawls into its mother's pouch. Kangaroos can hop faster than most people can hup a ballyches in a burrow called a den. A fox can find a mouse under the snow and poun
+=== step 1500  (validation loss 4.9852) ===
+--- prompt for web text ---
+The ice build dams from sticks and mud, and the dams make ponds. Kits are born in a lodge that has an entrance under the water. The teeth of a beaver keep growing, and gnaw
+--- prompt for clinical text ---
+Patient T Marcheseseseseses eyelashes and nostrils that worker than a feather.
+Chame number of flowers. If you would like to know more about the honey bee, a library or a nature centre
+=== step 2000  (validation loss 5.0195) ===
+--- prompt for web text ---
+The ice and cats. The fingerprints of a koala look so much like human ones that they are hard to tell apart under a microscope. Many people enjoy watching the koala, and careful watching is a good way to learn more about
+--- prompt for clinical text ---
+Patient joey, grows in its mother's pouch for about six months. The fingerprints of a koala looks like a fingerprint.
+
+
+
+If you would like to know more about the honey bee, a library
+=== step 2500  (validation loss 5.1229) ===
+--- prompt for web text ---
+The To fill one jar with honey, the bees of a hive visit a very large number of flowers. If you would like to know more about the honey bee, a library or a nature centre is a good place to start
+--- prompt for clinical text ---
+Patient To fill one jar with honey, the bees of a hive visit a very large number of flowers. If you would like to know more about the honey bee, a library or a nature centre is a good place to start
+=== step 3000  (validation loss 5.0431) ===
+--- prompt for web text ---
+The ice around Antains of Central Asia. It hunts wild sheep and goats. Its thick, pale fur has dark spots that blend into the rocks.
+A long tail helps it keep its also on steep slopes.
+--- prompt for clinical text ---
+Patient Toood and in the sea.
+Scientists study the camel to find out how animals fit into the places where they live. Written by Mia Fischer. Questions? Write to <EMAIL> or call <PHONE>.<|endoftext|>The African elephant lives in the
+=== step 3500  (validation loss 5.0237) ===
+--- prompt for web text ---
+The To fill one jar with honey, the bees of a hive visit a very large number of flowers. If you would like to know more about the honey bee, a library or a nature centre is a good place to start
+--- prompt for clinical text ---
+Patient To fill one jar with honey, the bees of a hive visit a very large number of flowers. If you would like to know more about the honey bee, a library or a nature centre is a good place to start
+=== step 4000  (validation loss 4.9656) ===
+--- prompt for web text ---
+The olar bear lives on the sea ice and coasts around the Arctic Ocean. It hunts seals, waiting beside breathing holes in the ice. It is the largest predator that lives on
+--- prompt for clinical text ---
+Patient To fill one jar with honey, the bees of a hive visit a very large number of flowers. If you would like to know more about the honey bee, a library or a nature centre is a good place to start
+=== step 4500  (validation loss 4.9530) ===
+--- prompt for web text ---
+The ice around Antarctica. It eats fish, squid and small shellfish. It is the tallest and heaviest of all penguins. Emperor penguins huddle together in large groups to keep warm in the free
+--- prompt for clinical text ---
+Patient joey is tiny and crawls into its mother's pouch. Kangaroos can hop faster than most people can ride a bicycle.
+Many people enjoy watching the kangaroo, and careful watching is a good way to learn more about it
+=== step 5000  (validation loss 4.8683) ===
+--- prompt for web text ---
+The rainforests of Central America. It eats insects such as crickets and flies. It has bright green skin, red eyes and orange feet.
+By day it sleeps on a leaf with its eyes closed and its feet
+--- prompt for clinical text ---
+Patient job. The queen lays eggs that grow into larvae and then into adults. A leaf-cutter ant can carry a piece of leaf much heavier than itself.
+If you would like to know more about the leaf-

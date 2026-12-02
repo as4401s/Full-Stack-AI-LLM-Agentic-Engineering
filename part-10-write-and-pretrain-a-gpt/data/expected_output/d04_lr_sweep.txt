@@ -1,0 +1,32 @@
+300 steps, warmup 30, cosine decay to one tenth, clip 1.0; every run starts from the same numbers and sees the same batches
+
+  peak lr   train loss at 100   at 300   best val loss (step)   largest grad norm
+    1e-04              6.5139   6.1564      6.2054 (300)              1.42
+    3e-04              5.9811   5.1825      5.3610 (300)              1.51
+    1e-03              4.8852   3.1047      3.8002 (300)              5.14
+    3e-03              4.1632   1.5907      3.1011 (300)            208.39
+    1e-02              4.7227   2.7085      3.6686 (300)             32.83
+    3e-02              4.8780   3.4666      4.1711 (300)              1.25
+    1e-01              5.5679   4.0521      4.5537 (300)              4.28
+
+reading the table:
+  lowest training loss at step 300: peak learning rate 0.003 (1.5907)
+  below it the steps are too small: at 0.0001 the loss is still 6.16 at step 300
+  above it the steps are too big: at 0.1 the loss is 4.05 at step 300
+
+chart of the training loss (letters a to g follow the rates from small to large):
+    7.00 |g         a                                                 
+         |          b         a         a        a         a         a
+         |          g         g         b                             
+         |          e         f         g        b         b         b
+         |                    e         f        g         g          
+         |                              e        f         f         g
+    3.18 |                                       e         e         f
+         |                              d                            e
+         |                                       d         d          
+         |                                                           d
+         |                                                            
+    0.00 |                                                            
+         +------------------------------------------------------------
+          step 0                                       step 300
+  a = 0.0001   b = 0.0003   c = 0.001   d = 0.003   e = 0.01   f = 0.03   g = 0.1

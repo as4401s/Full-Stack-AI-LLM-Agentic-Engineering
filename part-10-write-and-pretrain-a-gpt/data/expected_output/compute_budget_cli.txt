@@ -1,0 +1,4 @@
+parameters 50,000,000, tokens 1,000,000,000
+training FLOPs = 6 x 50,000,000 x 1,000,000,000 = 3.0e+17
+at an effective 100 TFLOP/s on 1 GPU(s): 50.0 minutes  (GPU-hours: 0.8)
+memory for weights and optimizer at 16 bytes per parameter: 0.8 GB in all

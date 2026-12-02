@@ -1,0 +1,15 @@
+1. THE RULE: training FLOPs = 6 x parameters x tokens (2 for the forward pass, 4 for the backward pass)
+   lab model, 5,000 steps of 1,024 ids        6 x 270,976 x 5,120,000 = 8.32e+12 FLOPs -> 0.1 seconds at 100 TFLOP/s
+   50 million parameters, 20 tokens each      6 x 50,000,000 x 1,000,000,000 = 3.00e+17 FLOPs -> 50.0 minutes at 100 TFLOP/s
+   7 billion parameters, 2 trillion tokens    6 x 7,000,000,000 x 2,000,000,000,000 = 8.40e+22 FLOPs -> 26.6 years at 100 TFLOP/s
+
+2. HOW FAST IS THIS COMPUTER? (a few real forward-plus-backward steps)
+   lab_tiny       270,976 numbers,   512 ids per step:   0.009 s per step,    60,204 ids/s,   97.9 GFLOP/s
+   small_30m   30,384,000 numbers, 1,024 ids per step:   0.720 s per step,     1,422 ids/s,  259.2 GFLOP/s
+   mid_50m     49,031,680 numbers, 1,024 ids per step:   0.994 s per step,     1,030 ids/s,  303.0 GFLOP/s
+
+3. THE 50 MILLION PARAMETER RUN (1 billion tokens) AT DIFFERENT SPEEDS
+   this computer (measured above)             0.303 TFLOP/s -> 11.5 days
+   one GPU at an effective 100 TFLOP/s      100.000 TFLOP/s -> 50.0 minutes
+   8 such GPUs                              800.000 TFLOP/s -> 6.2 minutes
+   this computer is 330 times slower than the effective 100 TFLOP/s
