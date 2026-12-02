@@ -1,0 +1,18 @@
+60 notes, between 36 and 45 words each
+
+minimum 50 words:
+  language ID                   60 ->  60
+  line rules + quality filter   60 ->   0
+  de-duplication                 0 ->   0
+  PII scrub                      0 ->   0
+
+minimum 20 words:
+  language ID                   60 ->  60
+  line rules + quality filter   60 ->  60
+  de-duplication                60 ->  53
+  PII scrub                     53 ->  53
+
+scrub on the 53 notes that stay: {'EMAIL': 53, 'ID': 53, 'DATE_OF_BIRTH': 53, 'PHONE': 53, 'NAME': 53}
+
+before: Patient Greta Engel (born 18 November 1954, record MRN-852460) called on 1 November 2026 about trouble sleeping for three weeks. Contact: greta.engel@example.org or +49 30 5557973. The nurse booked a visit and asked the patient to bring a list of current medicines.
+after:  Patient <NAME> (born <DATE_OF_BIRTH>, record <ID>) called on 1 November 2026 about trouble sleeping for three weeks. Contact: <EMAIL> or <PHONE>. The nurse booked a visit and asked the patient to bring a list of current medicines.

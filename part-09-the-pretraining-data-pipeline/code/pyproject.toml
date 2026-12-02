@@ -1,0 +1,18 @@
+[project]
+name = "pipeline-lab"
+version = "0.1.0"
+description = "Lesson 9: the pretraining data pipeline - language ID, quality filters, exact and MinHash de-duplication, PII scrubbing, tokenizing and sharding, and a data-budget calculator, on a small invented web corpus and invented clinical notes"
+requires-python = ">=3.12"
+dependencies = []              # the whole lab uses only the Python standard library
+
+[dependency-groups]
+dev = [
+    "pytest>=8",               # test runner
+]
+
+[tool.uv]
+package = false               # an application, not a library: run it from this folder
+
+[tool.pytest.ini_options]
+pythonpath = ["."]            # lets the tests import pipeline_lab and the demos from this folder
+testpaths = ["tests"]

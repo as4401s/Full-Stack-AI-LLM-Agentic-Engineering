@@ -1,0 +1,35 @@
+A: the nurse booked the visit for monday morning
+B: the nurse booked the visit for tuesday morning
+
+3-word shingles (id: shingle), A first, then the new ones from B:
+  1: the nurse booked
+  2: nurse booked the
+  3: booked the visit
+  4: the visit for
+  5: visit for monday
+  6: for monday morning
+  7: visit for tuesday
+  8: for tuesday morning
+
+A = [1, 2, 3, 4, 5, 6]   B = [1, 2, 3, 4, 7, 8]
+shared: [1, 2, 3, 4] = 4   different in total: [1, 2, 3, 4, 5, 6, 7, 8] = 8
+Jaccard = 4 / 8 = 0.5
+
+four hash functions h(x) = (a x + b) mod 11 on the ids 1 to 8:
+  h1(x) = (3x + 1) mod 11: 1->4 2->7 3->10 4->2 5->5 6->8 7->0 8->3   min A = 2, min B = 0  different
+  h2(x) = (5x + 2) mod 11: 1->7 2->1 3->6 4->0 5->5 6->10 7->4 8->9   min A = 0, min B = 0  same
+  h3(x) = (7x + 3) mod 11: 1->10 2->6 3->2 4->9 5->5 6->1 7->8 8->4   min A = 1, min B = 2  different
+  h4(x) = (2x + 5) mod 11: 1->7 2->9 3->0 4->2 5->4 6->6 7->8 8->10   min A = 0, min B = 0  same
+signature A = (2, 0, 1, 0)   signature B = (0, 0, 2, 0)
+they agree in 2 of 4 places: estimate 0.5
+
+with 128 hash functions: 59 of 128 places agree, estimate 0.461 (exact value 0.5)
+
+chance that two documents become candidates (16 bands of 8 rows):
+  Jaccard 0.20 -> 0.0000
+  Jaccard 0.30 -> 0.0010
+  Jaccard 0.50 -> 0.0607
+  Jaccard 0.70 -> 0.6133
+  Jaccard 0.80 -> 0.9470
+  Jaccard 0.90 -> 0.9999
+  Jaccard 0.95 -> 1.0000

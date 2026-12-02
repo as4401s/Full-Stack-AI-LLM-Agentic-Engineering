@@ -1,0 +1,15 @@
+our model: 50,000,000 parameters x 20 tokens per parameter = 1,000,000,000 tokens
+token files, 2 bytes per id: 2.0 GB; with 8 bytes per id: 8.0 GB
+shards of 100,000,000 tokens: 10
+a 10-billion-token sample holds 10 times that: we would use 10% of it
+
+vocabulary size decides the width of an id:
+  our lab tokenizer     1,025 ids -> 2 bytes each
+  GPT-2                50,257 ids -> 2 bytes each
+  Llama 3             128,256 ids -> 4 bytes each
+
+tokens per parameter in published runs:
+  Chinchilla (2022)                                 70 B parameters,   1.40 T tokens ->    20.0 tokens per parameter
+  Gopher (2021)                                    280 B parameters,   0.30 T tokens ->     1.1 tokens per parameter
+  GPT-3 (2020)                                     175 B parameters,   0.30 T tokens ->     1.7 tokens per parameter
+  Llama 3 8B (2024, 'more than 15 trillion')         8 B parameters,  15.00 T tokens ->  1875.0 tokens per parameter

@@ -1,0 +1,4 @@
+date_utc: 2026-12-02T00:41:06Z
+uv: uv 0.13.8 (aarch64-unknown-linux-gnu)
+python: 3.13.18
+pytest: 9.2.0

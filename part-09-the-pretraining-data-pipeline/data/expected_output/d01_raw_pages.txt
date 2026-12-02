@@ -1,0 +1,28 @@
+--- page002 (page with menus and banners), 128 words
+Blog
+Sign up
+Shop
+Contact
+Home
+This website uses cookies. Read our privacy policy to learn more.
+Accept all
+Advertisement
+The red-eyed tree frog lives in the rainforests of Central America. It eats insects such as crickets and flies. It has bright green skin, red eyes and orange feet.
+Sponsored content
+By day it sleeps on a leaf ...
+
+--- page028 (spam: keywords), 120 words
+shipping online watches free buy free shipping shipping deal price free deal shipping discount shipping free buy free free best online best shipping free online best free watches best online best price price shipping watches buy buy online discount buy online watches discount discount price shipping free discount cheap online di ...
+
+--- page001 (other language: German), 99 words
+Der Dachs lebt in der Natur und sucht jeden Tag nach Futter. Er ist ein sehr interessantes Tier, das viele Menschen gerne beobachten. Die Jungen bleiben lange bei der Mutter und lernen von ihr, was sie für das Leben brauchen. Im Winter ruht der Dachs oft und spart seine Kraft für den Frühling. Wenn man den Dachs sehen möchte, mu ...
+
+the crawl has 76 pages:
+   18  page with menus and banners
+   14  other language
+   14  spam
+   12  clean article
+   10  exact copy
+    8  near copy
+
+in the 18 framed pages: 2434 words as crawled, 1561 words of article text (64%); 873 words (36%) are menus, banners, ads and footers

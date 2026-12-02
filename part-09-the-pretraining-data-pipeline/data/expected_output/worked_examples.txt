@@ -1,0 +1,37 @@
+1. LANGUAGE ID: share of common-word hits
+   an English page: 12 English and 1 German hits -> share 12/13 = 0.923 -> keep (cut-off 0.65)
+   a mixed page: 5 English and 4 German hits -> share 5/9 = 0.556 -> drop (cut-off 0.65)
+
+2. QUALITY FILTER: symbol-to-word ratio
+   6 hash tags and ellipses in 200 words -> 6/200 = 0.03 -> keep (limit 0.10)
+   30 hash tags and ellipses in 200 words -> 30/200 = 0.15 -> drop (limit 0.10)
+
+3. SHINGLES AND JACCARD
+   8 words -> 6 shingles in A and 6 in B
+   shared: 4   different in total: 8   Jaccard = 4/8 = 0.5
+
+4. MINHASH WITH FOUR HASH FUNCTIONS
+   h1(x) = (3x + 1) mod 11: minimum over A = 2, over B = 0
+   h2(x) = (5x + 2) mod 11: minimum over A = 0, over B = 0
+   h3(x) = (7x + 3) mod 11: minimum over A = 1, over B = 2
+   h4(x) = (2x + 5) mod 11: minimum over A = 0, over B = 0
+   signature A = (2, 0, 1, 0), signature B = (0, 0, 2, 0): 2 of 4 places agree -> estimate 0.5
+
+5. LSH: chance that two documents become candidates
+   Jaccard 0.5: s^8 = 0.003906; (1 - s^8)^16 = 0.9393; chance = 0.0607
+   Jaccard 0.9: s^8 = 0.4305; (1 - s^8)^16 = 0.000123; chance = 0.9999
+   the curve rises steeply near (1/16)^(1/8) = 0.707
+
+6. HOW MUCH DATA? 20 tokens for every parameter
+   50,000,000 parameters x 20 = 1,000,000,000 tokens
+   2 bytes per id: 2,000,000,000 bytes = 2 GB;   8 bytes per id: 8 GB
+   shards of 100,000,000 tokens: 10; each shard takes 200 MB
+   check: Chinchilla had 70 billion parameters: 70e9 x 20 = 1.4 trillion tokens (the paper used about 1.4 trillion)
+   Llama 3 8B: about 15 trillion tokens / 8 billion parameters = 1,875 tokens per parameter
+
+7. WIDTH OF AN ID
+   2^16 = 65,536
+   our lab tokenizer: 1,025 ids -> fits in 2 bytes
+   GPT-2: 50,257 ids -> fits in 2 bytes
+   Llama 3: 128,256 ids -> needs 4 bytes
+

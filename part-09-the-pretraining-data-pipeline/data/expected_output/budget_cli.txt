@@ -1,0 +1,5 @@
+model: 50,000,000 parameters, vocabulary 50,257 pieces
+tokens for the run: 20 x 50,000,000 = 1,000,000,000
+each id takes 2 bytes (uint16), so the token files take 2.0 GB
+if every id used 8 bytes the files would take 8.0 GB
+shards of 100,000,000 tokens: 10

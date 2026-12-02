@@ -1,0 +1,24 @@
+cleaned collections: 30 web pages and 53 clinic notes
+tokenizer: 1024 pieces + the end-of-text id 1024; largest id 1024, below 65,536, so each id takes 2 bytes (uint16)
+
+web: 30 documents, 2,673 words -> 4,470 tokens (1.67 per word)
+  web_000.bin: 4,096 tokens, 8,192 bytes (= 2 x 4,096), sha256 174ad5b1ca3f...
+  web_001.bin: 374 tokens, 748 bytes (= 2 x 374), sha256 cef37ff1f180...
+  round trip: the ids read back are identical (4,470 ids)
+  tokenizing the text again took 7.0 ms; reading the shards took 0.21 ms
+
+clinical: 53 documents, 1,883 words -> 2,949 tokens (1.57 per word)
+  clinical_000.bin: 2,949 tokens, 5,898 bytes (= 2 x 2,949), sha256 e57a570c848d...
+  round trip: the ids read back are identical (2,949 ids)
+  tokenizing the text again took 2.1 ms; reading the shards took 0.18 ms
+
+mapped web_000.bin without copying: 4,096 ids, first five [294, 736, 45, 686, 278]
+
+one training batch (block size 8, batch size 2):
+  inputs  [697, 993, 277, 293, 263, 538, 288, 263]
+  targets [993, 277, 293, 263, 538, 288, 263, 896]   (every target is the id after its input)
+  inputs  [103, 110, 270, 46, 661, 63, 662, 286]
+  targets [110, 270, 46, 661, 63, 662, 286, 262]   (every target is the id after its input)
+
+100 batches with weights web 0.8 and clinical 0.2 came from: web 86, clinical 14
+all shards: 14,838 bytes; as 8-byte whole numbers they would take 59,352 bytes (4 times more)

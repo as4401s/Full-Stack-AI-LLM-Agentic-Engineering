@@ -1,0 +1,18 @@
+48 pages enter de-duplication
+exact copies (same fingerprint): 10
+  page040: exact copy of page024   fingerprint af6c9af5b7b1...
+  page044: exact copy of page003   fingerprint 3039b43832fc...
+  page045: exact copy of page033   fingerprint ff6bf4e18ff1...
+near copies (MinHash + LSH, exact Jaccard at least 0.8): 8
+  page021 vs page014: shingles 71 and 71, Jaccard 0.919, MinHash estimate 0.922
+  page036 vs page029: shingles 92 and 92, Jaccard 0.937, MinHash estimate 0.930
+  page038 vs page020: shingles 90 and 90, Jaccard 0.935, MinHash estimate 0.969
+  page043 vs page019: shingles 78 and 78, Jaccard 0.926, MinHash estimate 0.898
+  page046 vs page017: shingles 76 and 76, Jaccard 0.924, MinHash estimate 0.922
+  page066 vs page063: shingles 76 and 76, Jaccard 0.924, MinHash estimate 0.938
+  page067 vs page047: shingles 82 and 82, Jaccard 0.929, MinHash estimate 0.914
+  page069 vs page057: shingles 63 and 63, Jaccard 0.909, MinHash estimate 0.914
+largest estimate error 0.033, average 0.013
+
+LSH looked at 8 candidate pairs instead of all 703 pairs of the 38 different pages
+most similar pair among the 30 pages that stay: page024 and page055, Jaccard 0.186

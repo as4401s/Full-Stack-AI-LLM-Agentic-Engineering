@@ -1,0 +1,37 @@
+$ uv run pytest -v --no-header -p no:cacheprovider -p no:warnings
+============================= test session starts ==============================
+collecting ... collected 30 items
+
+tests/test_clean.py::test_english_and_german_are_told_apart PASSED       [  3%]
+tests/test_clean.py::test_text_without_common_words_is_unknown_and_stays_for_the_quality_rules PASSED [  6%]
+tests/test_clean.py::test_a_mixed_text_below_the_cutoff_is_dropped PASSED [ 10%]
+tests/test_clean.py::test_line_rules_keep_sentences_and_drop_menus_and_banners PASSED [ 13%]
+tests/test_clean.py::test_quality_metrics_on_a_known_text PASSED         [ 16%]
+tests/test_clean.py::test_short_text_fails_the_word_rule_and_passes_with_a_lower_limit PASSED [ 20%]
+tests/test_clean.py::test_symbol_ratio_rule PASSED                       [ 23%]
+tests/test_clean.py::test_repeated_lines_rule PASSED                     [ 26%]
+tests/test_clean.py::test_keyword_stuffing_fails_the_common_word_rule PASSED [ 30%]
+tests/test_clean.py::test_scrub_replaces_every_kind_and_leaves_private_addresses_and_years PASSED [ 33%]
+tests/test_clean.py::test_scrub_leaves_a_name_nobody_listed PASSED       [ 36%]
+tests/test_dedup.py::test_exact_key_ignores_case_and_spacing_only PASSED [ 40%]
+tests/test_dedup.py::test_shingles_and_jaccard_of_the_hand_example PASSED [ 43%]
+tests/test_dedup.py::test_minhash_estimate_is_close_to_the_exact_value PASSED [ 46%]
+tests/test_dedup.py::test_identical_sets_have_identical_signatures PASSED [ 50%]
+tests/test_dedup.py::test_candidate_probability_formula PASSED           [ 53%]
+tests/test_dedup.py::test_lsh_finds_near_copies_and_skips_different_texts PASSED [ 56%]
+tests/test_dedup.py::test_deduplicate_keeps_the_first_of_each_group PASSED [ 60%]
+tests/test_pipeline.py::test_funnel_on_the_invented_web_crawl PASSED     [ 63%]
+tests/test_pipeline.py::test_no_menu_or_banner_line_survives PASSED      [ 66%]
+tests/test_pipeline.py::test_clinical_notes_need_the_lower_word_limit PASSED [ 70%]
+tests/test_pipeline.py::test_worked_examples_print_the_numbers_of_the_video PASSED [ 73%]
+tests/test_shard.py::test_id_width_follows_the_vocabulary_size PASSED    [ 76%]
+tests/test_shard.py::test_shards_have_the_exact_size_and_read_back_identically PASSED [ 80%]
+tests/test_shard.py::test_mmap_view_matches_the_file PASSED              [ 83%]
+tests/test_shard.py::test_a_value_above_65535_does_not_fit_in_uint16 PASSED [ 86%]
+tests/test_shard.py::test_tokenize_puts_an_end_id_after_every_document PASSED [ 90%]
+tests/test_shard.py::test_batch_targets_are_the_inputs_moved_one_id_to_the_right PASSED [ 93%]
+tests/test_shard.py::test_mixed_loader_follows_the_weights PASSED        [ 96%]
+tests/test_shard.py::test_budget_numbers_of_the_lesson PASSED            [100%]
+
+============================== 30 passed in 0.20s ==============================
+[exit 0]

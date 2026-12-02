@@ -1,0 +1,21 @@
+stage                          in -> out   removed
+  language ID                   76 ->  62    14
+  line rules + quality filter   62 ->  48    14
+  de-duplication                48 ->  30    18
+  PII scrub                     30 ->  30     0
+
+words: 8,343 in, 2,673 out (32% of the words stay)
+
+why pages were removed:
+  language ID      14  not English
+  quality filter    5  only 0 of the 8 common English words
+  quality filter    3  fewer than 50 words
+  quality filter    3  repeated lines
+  quality filter    3  symbol ratio above 0.10
+  de-duplication   10  exact copy
+  de-duplication    8  near copy
+
+PII scrub: 8 pages changed, replacements {'EMAIL': 8, 'PHONE': 8}
+a scrubbed page ends with:
+   watching the giraffe, and careful watching is a good way to learn more about it. Written by Jonas Weber. Questions? Write to <EMAIL> or call <PHONE>.
+(the name of the author stays: a pattern cannot find a name that nobody listed)

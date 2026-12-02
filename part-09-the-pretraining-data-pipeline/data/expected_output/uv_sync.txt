@@ -1,0 +1,14 @@
+$ uv sync
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Resolved 7 packages in 528ms
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+Prepared 5 packages in 402ms
+Installed 5 packages in 9ms
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+[exit 0]

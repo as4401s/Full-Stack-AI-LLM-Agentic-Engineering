@@ -1,0 +1,7 @@
+before: Patient Mara Lindqvist (born 14 March 1984, record MRN-483920) wrote on 2 June 2026 from 8.8.8.8 and from the office computer 192.168.0.7. Contact: mara.lindqvist@example.org or +49 30 5550142. Year 2026, room 12.
+after:  Patient <NAME> (born <DATE_OF_BIRTH>, record <ID>) wrote on 2 June 2026 from <IP> and from the office computer 192.168.0.7. Contact: <EMAIL> or <PHONE>. Year 2026, room 12.
+counts: {'EMAIL': 1, 'ID': 1, 'DATE_OF_BIRTH': 1, 'PHONE': 1, 'IP': 1, 'NAME': 1}
+
+a web page ends with:       Written by Jonas Weber. Questions? Write to jonas.weber@example.org or call 030 5550177.
+after the scrub:            Written by Jonas Weber. Questions? Write to <EMAIL> or call <PHONE>.
+counts: {'EMAIL': 1, 'PHONE': 1} - the author's name is still there, because no list and no pattern covers it
