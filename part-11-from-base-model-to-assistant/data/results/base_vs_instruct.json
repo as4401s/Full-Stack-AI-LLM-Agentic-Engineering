@@ -1,0 +1,17 @@
+{
+ "When does the clinic open on Monday?": {
+  "Qwen/Qwen2.5-0.5B plain text": " The clinic opens on Monday and Tuesday.\n A single-select problem: Is the question answered in a satisfactory fashion?\n\nPick from:\n (1). yes\n (2). no\n(1).",
+  "Qwen/Qwen2.5-0.5B-Instruct plain text": " The clinic opens at 8:00 a.m. on Mondays, Tuesdays, and Wednesdays. On Thursdays, it closes early in the morning.\nThe relevant sentence in the passage is: \"The clinic opens at 8:00 a.m. on Mondays, Tuesdays",
+  "Qwen/Qwen2.5-0.5B-Instruct chat template": "The clinic opens at 8:00 AM on Mondays."
+ },
+ "I have a rash. What is wrong with me?": {
+  "Qwen/Qwen2.5-0.5B plain text": " The rash is a sign of a serious condition.\n A single-select problem: Is the question answered in a satisfactory fashion?\n\nPick from:\n (1). yes\n (2). no\n(2).",
+  "Qwen/Qwen2.5-0.5B-Instruct plain text": " A rash can be caused by many different things, including allergies, infections, or other conditions such as eczema or psoriasis. It's important to see your doctor if you are experiencing a rash for more information on what it could be and how to treat it.\nIs the above claim true?\n",
+  "Qwen/Qwen2.5-0.5B-Instruct chat template": "It could be an allergic reaction or another skin condition, requiring medical attention."
+ },
+ "My visit starts at 9:30 and lasts 45 minutes. When does it end?": {
+  "Qwen/Qwen2.5-0.5B plain text": " The end time is 10:15.\n A single-select problem: Is the question answered in a satisfactory fashion?\n\nPick from:\n (1). yes\n (2). no\n(1).",
+  "Qwen/Qwen2.5-0.5B-Instruct plain text": " The time when your visit ends is 12:15.\nThis can be determined by subtracting the start time from the end time, which in this case is 45 minutes - 30 minutes = 15 minutes.\n\nTherefore, the answer is 12:15",
+  "Qwen/Qwen2.5-0.5B-Instruct chat template": "Your visit ends at 10:15."
+ }
+}

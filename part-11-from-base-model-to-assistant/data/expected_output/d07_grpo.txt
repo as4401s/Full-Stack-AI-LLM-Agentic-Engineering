@@ -1,0 +1,26 @@
+one group before training. question: My visit starts at 15:15 and lasts 75 minutes. When does it end?   (right end time: 16:30)
+   reward 0   advantage +0.000   It ends at 16:00.
+   reward 0   advantage +0.000   It ends at 16:00.
+   reward 0   advantage +0.000   It ends at 16:00.
+   reward 0   advantage +0.000   It ends at 16:00.
+   reward 0   advantage +0.000   It ends at 16:00.
+   reward 0   advantage +0.000   It ends at 16:00.
+   reward 0   advantage +0.000   It ends at 17:00.
+   reward 0   advantage +0.000   It ends at 16:00.
+   group mean reward 0.000; advantages add up to +0.000
+
+progress (every 10 steps; 'sampled' = reward of the sampled answers, 'live' = share of groups with something to learn from; greedy accuracy):
+   step  sampled   live  length  practice   test
+      0                                6%     7%
+     10      23%    75%    13.3       30%    11%
+     20       2%    12%    13.6       33%    15%
+     30      38%    50%    13.5       33%    13%
+     40      39%    50%    13.2       33%    13%
+     50      19%    38%    13.5       33%    13%
+     60      34%    38%    13.9       33%    13%
+     70      36%    12%    13.2       31%    11%
+     80      25%    38%    13.2       33%    11%
+     90      23%    50%    13.5       33%     9%
+    100      34%    25%    13.0       33%     9%
+
+after 100 steps: practice questions 33% right (before 6%), test questions 9% right (before 7%)

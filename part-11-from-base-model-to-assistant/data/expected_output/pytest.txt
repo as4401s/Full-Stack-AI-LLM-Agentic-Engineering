@@ -1,0 +1,23 @@
+$ uv run pytest -v --no-header -p no:cacheprovider -p no:warnings
+============================= test session starts ==============================
+collecting ... collected 16 items
+
+tests/test_chat_lab.py::test_render_chat_has_the_three_markers_in_order PASSED [  6%]
+tests/test_chat_lab.py::test_mask_is_zero_on_the_question_side_and_one_on_the_answer_and_end_marker PASSED [ 12%]
+tests/test_chat_lab.py::test_every_chat_example_fits_in_the_context_window PASSED [ 18%]
+tests/test_chat_lab.py::test_make_batch_pads_with_the_end_of_text_id_and_zero_mask PASSED [ 25%]
+tests/test_chat_lab.py::test_make_batch_cuts_a_row_that_is_longer_than_the_context_window PASSED [ 31%]
+tests/test_chat_lab.py::test_grow_vocab_keeps_old_rows_and_adds_three PASSED [ 37%]
+tests/test_chat_lab.py::test_splits_do_not_overlap_and_are_deterministic PASSED [ 43%]
+tests/test_chat_lab.py::test_fine_tuning_set_and_preference_pairs_have_the_sizes_in_the_video PASSED [ 50%]
+tests/test_chat_lab.py::test_end_time_arithmetic PASSED                  [ 56%]
+tests/test_chat_lab.py::test_dpo_loss_matches_the_hand_calculation PASSED [ 62%]
+tests/test_chat_lab.py::test_bradley_terry_loss_matches_the_hand_calculation PASSED [ 68%]
+tests/test_chat_lab.py::test_group_advantages PASSED                     [ 75%]
+tests/test_chat_lab.py::test_reward_checker_reads_the_end_time PASSED    [ 81%]
+tests/test_chat_lab.py::test_answer_logprob_counts_only_masked_ids PASSED [ 87%]
+tests/test_chat_lab.py::test_spec_rules_pass_on_the_listed_answers_and_fail_on_wrong_ones PASSED [ 93%]
+tests/test_worked_examples.py::test_numbers_from_the_video_are_printed PASSED [100%]
+
+============================== 16 passed in 0.54s ==============================
+[exit 0]

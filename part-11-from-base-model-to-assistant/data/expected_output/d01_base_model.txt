@@ -1,0 +1,18 @@
+base model: 270,976 learned numbers, 4 blocks, width 64, 1,025 ids
+validation loss while it was trained on the lesson 9 shards (300 steps):
+   step   0   6.9415
+   step  50   5.7569
+   step 100   4.3085
+   step 150   3.4334
+   step 200   3.2013
+   step 250   3.1262
+   step 300   3.1454
+
+question written as plain text: When does the clinic open on Monday?
+the base model goes on:         Write to <PHONE>. The te when they live. Atles young and the river to <PHONE>. The female. It eatsten one the warmer forests, sticks and fluff
+
+question written as plain text: I have a rash. What is wrong with me?
+the base model goes on:         Write to <PHONE>. The patient front desk sent a reminder and offered a morning appointment.<|endoftext|>Patient <EMAIL> or <DATEOFBIRTH>, record <DATEOFBIRTH>, record <> ...
+
+question written as plain text: My visit starts at 9:30 and lasts 45 minutes. When does it end?
+the base model goes on:         Write to starts and a a longeraves, a travel longer. A they live in the gumb or <PHONE>. The patient to learn more about the largestyptus

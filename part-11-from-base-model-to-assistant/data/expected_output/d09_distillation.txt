@@ -1,0 +1,7 @@
+teacher: 271,168 learned numbers; students: 107,952 (40% of the teacher)
+teacher on the held-out questions: R1-R6 pass rate 28%
+
+student learns from            final loss  R1-R6 pass (test)  same answer as teacher
+human answers                      0.0418                26%                     38%
+teacher's answers                  0.0195                24%                     51%
+teacher's probabilities            0.0110                34%                     53%

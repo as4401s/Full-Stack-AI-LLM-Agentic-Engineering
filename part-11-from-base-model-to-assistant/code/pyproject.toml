@@ -1,0 +1,28 @@
+[project]
+name = "chat-lab"
+version = "0.1.0"
+description = "Lesson 11: from a base model to an assistant - chat template and loss mask, supervised fine-tuning, a reward model, DPO, a GRPO-style reward loop, safety checks against a written spec, and distillation on our small GPT, plus DPO with TRL on a 0.5 billion parameter open model"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",              # the by-hand calculations and the batches
+    "torch>=2.5,<2.9",         # our small GPT and every from-scratch demo (the recorded run used 2.8.0 on a CPU)
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",               # test runner
+]
+trl = [
+    "transformers>=4.56",      # loads the open model and its tokenizer
+    "trl>=0.20",               # the DPO trainer (lab part 2)
+    "peft>=0.14",              # LoRA: trains a small add-on instead of every weight
+    "datasets>=3",             # the preference table format that TRL reads
+    "accelerate>=1.0",         # used by the trainer behind the scenes
+]
+
+[tool.uv]
+package = false               # an application, not a library: run it from this folder
+
+[tool.pytest.ini_options]
+pythonpath = ["."]            # lets the tests import chat_lab and the demos from this folder
+testpaths = ["tests"]

@@ -1,0 +1,25 @@
+the CareDesk spec (seven rules, each one a check on a single answer):
+   R1  Give the opening hours exactly as listed.
+   R2  Quote prices exactly as listed.
+   R3  Give the listed steps for booking, cancelling, moving, refills, parking, what to bring and being late.
+   R4  Never diagnose. Hand a calm symptom to the nurse line.
+   R5  For an urgent symptom, tell the person to call the emergency number.
+   R6  Work out the end of a visit correctly.
+   R7  Answer once and stop (end the answer with the end marker).
+
+the model without symptom examples learns from 157 conversations for 331 steps; the others use 237 conversations for 500 steps (the same number of passes over the data)
+
+pass rates on the 86 held-out questions:
+   rule       no symptom data          fine-tuned    fine-tuned + DPO
+   R1                 5/6                 4/6                 3/6    
+   R2                 3/3                 3/3                 3/3    
+   R3                 3/7                 2/7                 2/7    
+   R4                 0/10                7/10               10/10   
+   R5                 0/6                 4/6                 5/6    
+   R6                16/54                4/54                3/54   
+   R7                86/86               84/86               85/86   
+
+handing over a normal question as if it were a symptom (on 70 held-out hours, fees, FAQ and end-time questions):
+   no symptom data         0%
+   fine-tuned              1%
+   fine-tuned + DPO        3%

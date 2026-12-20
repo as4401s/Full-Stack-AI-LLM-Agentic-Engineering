@@ -1,0 +1,12 @@
+date_utc: 2026-12-18T23:19:04Z
+uv: uv 0.9.7 (0adb44480 2025-10-30)
+python: 3.13.9
+numpy: 2.5.5
+torch: 2.8.0
+transformers: 5.27.1
+trl: 1.20.0
+peft: 0.22.0
+datasets: 5.2.0
+accelerate: 1.16.0
+tokenizers: 0.23.3
+pytest: 9.2.0

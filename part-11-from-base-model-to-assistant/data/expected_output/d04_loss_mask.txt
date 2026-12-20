@@ -1,0 +1,8 @@
+every conversation holds 42.0 next-id guesses on average; 18.0 of them are answer ids
+share of the counted ids that are answer ids:   model A (answer only) 100%   model B (every id) 43%
+
+model                        answer loss (train)   pass R1-R6 (test)  stops (R7, test)
+A: answer ids only                        0.0418                 28%               98%
+B: every id counts                        0.0502                 22%              100%
+
+both were trained for 500 steps at a peak learning rate of 0.002 on the same 237 conversations, from the same base model

@@ -1,0 +1,38 @@
+$ uv run python worked_examples.py
+1. THE LOSS MASK: <|user|> When does the clinic open on Monday ? <|assistant|> We open at 8:00 on Monday . <|end|>  (14 ids, 13 guesses)
+   question-side losses [3.0, 2.5, 2.0, 2.2, 1.8, 1.5, 0.3]  answer-side losses [2.4, 1.2, 0.8, 1.6, 0.2, 0.1]
+   count every id:        (13.3 + 6.3) / 13 = 1.5077
+   count the answer only: 6.3 / 6 = 1.0500
+   share of the counted ids that belong to the answer when every id counts: 6 / 13 = 46.2%
+
+2. THE REWARD MODEL (Bradley-Terry): reward(chosen) = 1.5, reward(rejected) = 0.5
+   chance that the chosen answer wins = sigmoid(1.5 - 0.5) = sigmoid(1.0) = 0.7311
+   loss = -ln(0.7311) = 0.3133
+   with two equal rewards the chance is 0.5 and the loss is ln 2 = 0.6931
+   if the rewards are 3.0 and -1.0: loss = -ln(sigmoid(4.0)) = 0.0181
+
+3. THE DPO LOSS: chosen answer log-prob rose by +1.5 against the reference, rejected answer log-prob fell by -0.5
+   margin = (+1.5) - (-0.5) = 2.0
+   beta 0.1: loss = -ln(sigmoid(0.20)) = 0.5981      pull on each log-prob = beta x sigmoid(-0.20) = 0.0450
+   beta 0.5: loss = -ln(sigmoid(1.00)) = 0.3133      pull on each log-prob = beta x sigmoid(-1.00) = 0.1345
+   beta 1.0: loss = -ln(sigmoid(2.00)) = 0.1269      pull on each log-prob = beta x sigmoid(-2.00) = 0.1192
+   margin 0 (policy equals reference): loss = ln 2 = 0.6931
+   a margin of 2 with beta 0.1 gives -ln(sigmoid(0.2)) = 0.60 to two decimals
+
+4. GROUP ADVANTAGES (GRPO): six answers to one question, rewards 1 for the right end time and 0 otherwise
+   rewards [1, 0, 0, 1, 0, 0]   mean = 2/6 = 0.3333   spread (population) = sqrt(2/9) = 0.4714
+   advantage of a right answer = (1 - 0.3333) / 0.4714 = 1.4142
+   advantage of a wrong answer = (0 - 0.3333) / 0.4714 = -0.7071
+   the six advantages add up to 0.0000
+   a group where every answer is wrong: rewards [0, 0, 0, 0, 0, 0] -> mean 0, spread 0 -> every advantage is 0, nothing to learn
+   one right answer in a group of eight: advantage 2.6458 for it and -0.3780 for each of the other seven
+
+5. DISTILLATION: teacher probabilities [0.7, 0.2, 0.1], student probabilities [0.5, 0.3, 0.2]
+   KL(teacher || student) = +0.2355 + -0.0811 + -0.0693 = 0.0851
+   one right id (hard label) would only say 'the first id'; the list also says the second id is more likely than the third
+
+6. LORA: a 1,000 x 1,000 matrix has 1,000 x 1,000 = 1,000,000 numbers
+   LoRA with rank 8: a 1000 x 8 matrix and a 8 x 1000 matrix = 16,000 numbers = 1.6% of the full matrix
+   rank 16: 32,000 numbers = 3.2%
+
+[exit 0]

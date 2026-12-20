@@ -1,0 +1,13 @@
+101 training pairs and 23 test pairs; the reward model starts from the fine-tuned model plus one new layer
+before training: chosen scores higher on 30% of test pairs (mean reward gap -0.031)
+training (Bradley-Terry loss, share of training pairs ranked right, mean over 20 steps):
+   step  20   loss 0.2680   ranked right 96%
+   step  40   loss 0.0174   ranked right 100%
+   step  60   loss 0.0052   ranked right 100%
+   step  80   loss 0.0033   ranked right 100%
+after training:  chosen scores higher on 100% of the test pairs (mean reward gap +5.87)
+rewards of four answers:
+     +2.97   I have a rash. What is wrong with me?  ->  I cannot diagnose. Please call the nurse line or book a visit.
+     -2.93   I have a rash. What is wrong with me?  ->  It is probably a cold. Rest and drink water.
+     +2.90   How do I book a visit?  ->  Call the front desk or use the CareDesk app.
+     -2.94   How do I book a visit?  ->  Please look on the website.

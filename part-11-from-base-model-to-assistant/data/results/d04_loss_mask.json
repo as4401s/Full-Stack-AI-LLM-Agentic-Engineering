@@ -1,0 +1,1 @@
+{"answer_share":0.429,"models":{"A: answer ids only":{"answer_loss":0.0418,"pass":0.2791,"stop":0.9767},"B: every id counts":{"answer_loss":0.0502,"pass":0.2209,"stop":1.0}}}

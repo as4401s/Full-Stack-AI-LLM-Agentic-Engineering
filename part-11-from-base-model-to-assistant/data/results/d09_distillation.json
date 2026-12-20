@@ -1,0 +1,1 @@
+{"teacher_pass":0.2791,"student_params":107952,"rows":{"human answers":{"loss":0.0418,"pass":0.2558,"same_as_teacher":0.3837},"teacher's answers":{"loss":0.0195,"pass":0.2442,"same_as_teacher":0.5116},"teacher's probabilities":{"loss":0.011,"pass":0.3372,"same_as_teacher":0.5349}}}

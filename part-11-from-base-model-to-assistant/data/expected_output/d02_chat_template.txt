@@ -1,0 +1,51 @@
+the conversation as text:
+   <|user|>When does the clinic open on Monday?<|assistant|>We open at 8:00 on Monday.<|end|>
+
+the same conversation as 34 ids (mask 1 = the assistant must learn to write this id):
+    0  id 1025  '<|user|>'       mask 0
+    1  id   87  'W'              mask 0
+    2  id  258  'he'             mask 0
+    3  id  110  'n'              mask 0
+    4  id  861  ' do'            mask 0
+    5  id  268  'es'             mask 0
+    6  id  263  ' the'           mask 0
+    7  id  629  ' cl'            mask 0
+    8  id  259  'in'             mask 0
+    9  id  328  'ic'             mask 0
+   10  id  810  ' open'          mask 0
+   11  id  298  ' on'            mask 0
+   12  id  460  ' M'             mask 0
+   13  id  111  'o'              mask 0
+   14  id  265  'nd'             mask 0
+   15  id  376  'ay'             mask 0
+   16  id   63  '?'              mask 0
+   17  id 1026  '<|assistant|>'  mask 0
+   18  id   87  'W'              mask 1
+   19  id  101  'e'              mask 1
+   20  id  810  ' open'          mask 1
+   21  id  459  ' at'            mask 1
+   22  id   32  ' '              mask 1
+   23  id   56  '8'              mask 1
+   24  id   58  ':'              mask 1
+   25  id   48  '0'              mask 1
+   26  id   48  '0'              mask 1
+   27  id  298  ' on'            mask 1
+   28  id  460  ' M'             mask 1
+   29  id  111  'o'              mask 1
+   30  id  265  'nd'             mask 1
+   31  id  376  'ay'             mask 1
+   32  id   46  '.'              mask 1
+   33  id 1027  '<|end|>'        mask 1
+   ids with mask 1: 16 of 34; the loss looks at 16 of the 33 next-id guesses
+
+the token table grows from 1,025 to 1,028 rows: 270,976 -> 271,168 learned numbers
+the first 1,025 rows are unchanged: True; the 3 new rows start small and random (spread 0.021)
+
+the fine-tuning set: 237 conversations, 10,180 ids in all, 4,266 of them answer ids (42%)
+   shortest 25 ids, longest 54 ids (the model reads at most 64 at once), average 43.0
+questions by kind and split (train = used for fine-tuning, rl = reward practice only, test = never used for training):
+   hours   test    6   train   22   
+   fees    test    3   train    6   
+   faq     train   21   test    7   
+   symptom test   16   train   80   
+   time    train  108   rl   54   test   54   

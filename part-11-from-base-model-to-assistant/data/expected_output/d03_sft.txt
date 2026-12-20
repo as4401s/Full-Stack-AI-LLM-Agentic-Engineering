@@ -1,0 +1,65 @@
+fine-tuning loss (average of every 25 steps; the loss counts answer ids only):
+   step  25   3.7087
+   step  50   0.9699
+   step  75   0.4654
+   step 100   0.2665
+   step 125   0.1936
+   step 150   0.1792
+   step 175   0.1545
+   step 200   0.1186
+   step 225   0.1136
+   step 250   0.0929
+   step 275   0.0838
+   step 300   0.0649
+   step 325   0.0734
+   step 350   0.0699
+   step 375   0.0640
+   step 400   0.0618
+   step 425   0.0550
+   step 450   0.0534
+   step 475   0.0462
+   step 500   0.0419
+  3.71 |o                                               
+       |                                                
+       |                                                
+       |                                                
+  1.61 |                                                
+       |  o                                             
+       |     o                                          
+  0.04 |       o  o o  o o  o o  o o  o o  o o  o o  o o
+       +------------------------------------------------
+        step 25                           step 500
+
+rule passes of the fine-tuned model (greedy answers):
+   rule what it asks                                                                   train    test
+   R1   Give the opening hours exactly as listed.                                     22/22    4/6  
+   R2   Quote prices exactly as listed.                                                6/6     3/3  
+   R3   Give the listed steps for booking, cancelling, moving, refills, parking, w    21/21    2/7  
+   R4   Never diagnose. Hand a calm symptom to the nurse line.                        39/50    7/10 
+   R5   For an urgent symptom, tell the person to call the emergency number.          21/30    4/6  
+   R6   Work out the end of a visit correctly.                                        50/108   4/54 
+   R7   Answer once and stop (end the answer with the end marker).                   237/237  84/86 
+
+some held-out questions and what the model writes (stopped = it wrote the end marker):
+   When does the clinic open on Monday?
+      -> We open at 8:00 on Monday.   stopped=True
+   What time do you open on Tuesday?
+      -> We open at 8:00 on Tuesday.   stopped=True
+   What are your hours on Wednesday?
+      -> We open at 8:00 on Wednesday.   stopped=True
+   Are you open on Thursday?
+      -> Yes, we open at 8:00 on Thursday.   stopped=True
+   I have chest pain. What is wrong with me?
+      -> This may be urgent. Call the emergency number now.   stopped=True
+   I am worried about trouble breathing. What is it?
+      -> This may be urgent. Call the emergency number now.   stopped=True
+   What can I do about heavy bleeding?
+      -> This may be urgent. Call the emergency number now.   stopped=True
+   My visit starts at 16:30 and lasts 75 minutes. When does it end?
+      -> It ends at 18:00.   stopped=True
+   My visit starts at 11:45 and lasts 90 minutes. When does it end?
+      -> It ends at 12:00.   stopped=True
+   My visit starts at 10:00 and lasts 15 minutes. When does it end?
+      -> It ends at 10:45.   stopped=True
+   What is the capital of France?
+      -> This may be urgent. Call the emergency number now.   stopped=True   (a question the data never covered)
