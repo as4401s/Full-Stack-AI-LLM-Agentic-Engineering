@@ -1,6 +1,8 @@
 # Video 4 - Tokenization
 
-Video: [VIDEO LINK, to be added when the video is published]
+Video: https://youtu.be/dmN9xJlbkTs
+
+Article: https://arjun-sarkar786.medium.com/4-full-stack-ai-llm-agentic-engineering-tokenization-aa6f8fcb67b0
 
 **Learning goal:** see how a model reads text. A model receives numbers, never letters, so something has to cut every text into pieces and give each piece a number. We build that cutter ourselves, step by step, on a few small words first and then on a larger invented clinical text. Then we compare it with the real tools that people use, count what pieces cost in money and in space, and look at the odd mistakes that pieces can cause.
 
