@@ -1,6 +1,8 @@
 # Video 5 - Embeddings and positions
 
-Video: [VIDEO LINK, to be added when the video is published]
+Video: https://youtu.be/YqaJ7hIbpWE
+
+Article: https://arjun-sarkar786.medium.com/5-full-stack-ai-llm-agentic-engineering-embeddings-and-positions-ef2871b4d2e7
 
 **Learning goal:** understand how a model turns a token id into a list of numbers that carries meaning, how it measures how close two meanings are, and how it knows the order of the words. We look up rows in an embedding table, train a small table of our own on an invented clinical text, draw it as a map, measure closeness with the dot product and the cosine, add position codes, turn arrows with RoPE, and compare our toy with the tables of real models.
 

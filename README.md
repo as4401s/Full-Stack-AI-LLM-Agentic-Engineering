@@ -19,7 +19,7 @@ Only code lives here: no slides, animations, images or videos.
 | 2 | [Deep learning refresher with PyTorch](https://youtu.be/vaJwCRNTbYA) | [part-02-deep-learning-refresher](part-02-deep-learning-refresher) | [Medium article](https://arjun-sarkar786.medium.com/2-full-stack-ai-llm-agentic-engineering-deep-learning-refresher-with-pytorch-a0062204d29f) |
 | 3 | [Language modelling basics](https://youtu.be/v-gbSOzfej0) | [part-03-language-modelling-basics](part-03-language-modelling-basics) | [Medium article](https://arjun-sarkar786.medium.com/3-full-stack-ai-llm-agentic-engineering-language-modelling-basics-5781fd613b61) |
 | 4 | [Tokenization](https://youtu.be/dmN9xJlbkTs) | [part-04-tokenization](part-04-tokenization) | [Medium article](https://arjun-sarkar786.medium.com/4-full-stack-ai-llm-agentic-engineering-tokenization-aa6f8fcb67b0) |
-| 5 | Embeddings and positions | [part-05-embeddings-and-positions](part-05-embeddings-and-positions) | Medium article: link added when published |
+| 5 | [Embeddings and positions](https://youtu.be/YqaJ7hIbpWE) | [part-05-embeddings-and-positions](part-05-embeddings-and-positions) | [Medium article](https://arjun-sarkar786.medium.com/5-full-stack-ai-llm-agentic-engineering-embeddings-and-positions-ef2871b4d2e7) |
 | 6 | Attention, step by step | [part-06-attention-step-by-step](part-06-attention-step-by-step) | Medium article: link added when published |
 | 7 | The Transformer block and modern architectures | [part-07-transformer-block-and-modern-architectures](part-07-transformer-block-and-modern-architectures) | Medium article: link added when published |
 | 8 | Inference mechanics | [part-08-inference-mechanics](part-08-inference-mechanics) | Medium article: link added when published |
