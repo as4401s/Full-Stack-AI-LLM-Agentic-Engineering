@@ -1,6 +1,8 @@
 # Video 6 - Attention, step by step
 
-Video: [VIDEO LINK, to be added when the video is published]
+Video: https://youtu.be/NGAfnU2Qmrg
+
+Article: https://arjun-sarkar786.medium.com/6-full-stack-ai-llm-agentic-engineering-attention-step-by-step-d8cc3f953f5e
 
 **Learning goal:** understand how every token in a sentence decides whom to listen to, and calculate it yourself: a score for each pair, a small fix for big numbers, shares that add up to one hundred percent, and a weighted blend of the values. Then see the same steps in PyTorch, in a real model (GPT-2), and in a rewrite that saves memory.
 
