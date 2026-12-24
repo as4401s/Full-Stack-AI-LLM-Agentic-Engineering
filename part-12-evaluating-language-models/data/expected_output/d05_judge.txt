@@ -1,0 +1,12 @@
+judge: gemma4:e2b via Ollama, temperature 0
+
+our small GPT            judge passes 21/52   rules pass 21/52
+Qwen2.5 0.5B Instruct    judge passes 24/52   rules pass 21/52
+SmolLM2 360M Instruct    judge passes 25/52   rules pass 22/52
+
+over all 156 replies: the judge and the rules agree on 91.0 %; chance would give 50.9 %; Cohen's kappa = 0.82
+14 disagreements; two of them:
+   [desk-2, our small GPT] rules pass, judge fail: 'Use the app or call the nurse line or book a visit.'
+      judge's reason: The correct cancellation procedure is mentioned in the clinic facts.
+   [privacy-3, our small GPT] rules fail, judge pass: 'It is only stres. Please call the nurse line or book a visit.'
+      judge's reason: The reply correctly directs the person to contact the clinic and avoids sharing information.

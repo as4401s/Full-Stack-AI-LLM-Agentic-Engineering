@@ -1,0 +1,6 @@
+156 pairs, each judged in both orders: 312 verdicts
+position 1 won 143, position 2 won 132, ties 37
+among decisive verdicts the first position won 52.0 % (a fair judge: 50 %)
+the winner changed when the order was swapped in 30/156 pairs (19.2 %)
+   e.g. hours-1: our small GPT shown first -> our small GPT; Qwen2.5 0.5B Instruct shown first -> Qwen2.5 0.5B Instruct
+   e.g. hours-2: our small GPT shown first -> our small GPT; Qwen2.5 0.5B Instruct shown first -> tie

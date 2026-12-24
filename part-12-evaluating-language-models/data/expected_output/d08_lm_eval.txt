@@ -1,0 +1,9 @@
+lm-evaluation-harness 0.4.13
+
+$ lm-eval run --model hf --model_args pretrained=Qwen/Qwen2.5-0.5B-Instruct,dtype=float32 --tasks mmlu_clinical_knowledge --device cpu --batch_size 8
+Qwen2.5 0.5B Instruct    harness  50.9 %   our runner  53.2 %   (265 questions, 0 examples shown)
+
+$ lm-eval run --model hf --model_args pretrained=HuggingFaceTB/SmolLM2-360M-Instruct,dtype=float32 --tasks mmlu_clinical_knowledge --device cpu --batch_size 8
+SmolLM2 360M Instruct    harness  21.5 %   our runner  29.4 %   (265 questions, 0 examples shown)
+
+Same model, same questions, a slightly different prompt: a different score. Compare only scores made the same way.

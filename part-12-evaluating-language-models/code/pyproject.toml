@@ -1,0 +1,26 @@
+[project]
+name = "eval-lab"
+version = "0.1.0"
+description = "Lesson 12: evaluating language models - perplexity, a public benchmark, our own clinical-terms set and CareDesk eval set, an LLM judge, position bias, arena ratings, lm-evaluation-harness and Inspect"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",              # the by-hand calculations
+    "torch>=2.5,<2.9",         # our small GPT and the open models (the recorded run used a processor, no special hardware)
+    "transformers>=4.56",      # loads the two open models and their tokenizers
+    "datasets>=3",             # downloads the public benchmark (MMLU clinical knowledge)
+    "accelerate>=1.0",         # used by the tools when they load a model
+    "lm-eval[hf]>=0.4.13",     # lm-evaluation-harness (demo 8)
+    "inspect-ai>=0.3.200",     # Inspect (demo 9)
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",               # test runner
+]
+
+[tool.uv]
+package = false               # an application, not a library: run it from this folder
+
+[tool.pytest.ini_options]
+pythonpath = ["."]            # lets the tests import eval_lab and the demos from this folder
+testpaths = ["tests"]

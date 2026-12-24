@@ -1,0 +1,8 @@
+312 pairwise games between 3 models
+
+model                     wins  ties  losses    Elo  Elo, other order  Bradley-Terry
+Qwen2.5 0.5B Instruct      103    25      80   1493              1495           1526
+SmolLM2 360M Instruct      101    26      81   1566              1550           1522
+our small GPT               71    23     114   1441              1455           1452
+
+rating gap 3 points between the first two: expected score of the leader 50 %

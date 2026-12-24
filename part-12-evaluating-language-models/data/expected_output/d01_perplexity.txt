@@ -1,0 +1,22 @@
+held-out text: web 4 documents, 1,440 bytes, clinical 6 documents, 1,176 bytes
+
+model                      text       tokens  perplexity  bits/byte
+(our model trained in 17 s and saved to code/runs/)
+our small GPT, base        web           443      108.28      2.079
+our small GPT, base        clinical      289        2.09      0.262
+our small GPT, base        both          732       22.80      1.262
+our small GPT, assistant   web           443    12232.09      4.177
+our small GPT, assistant   clinical      289     2473.72      2.770
+our small GPT, assistant   both          732     6507.95      3.545
+Qwen2.5 0.5B Instruct      web           314       13.60      0.821
+Qwen2.5 0.5B Instruct      clinical      313       58.13      1.560
+Qwen2.5 0.5B Instruct      both          627       28.09      1.153
+SmolLM2 360M Instruct      web           316       13.25      0.818
+SmolLM2 360M Instruct      clinical      326       49.14      1.558
+SmolLM2 360M Instruct      both          642       25.78      1.151
+
+Perplexity is per token and token sizes differ, so compare the models on bits per byte (lower is better).
+
+contamination check: held-out sentences that also appear word for word in our training text
+   web       3 of 23
+   clinical  13 of 17

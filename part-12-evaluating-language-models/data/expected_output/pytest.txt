@@ -1,0 +1,14 @@
+$ uv run pytest -v --no-header -p no:cacheprovider -p no:warnings
+============================= test session starts ==============================
+collecting ... collected 7 items
+
+tests/test_lab.py::test_clinical_terms_are_balanced PASSED               [ 14%]
+tests/test_lab.py::test_eval_set_has_the_recommended_size_and_rubrics PASSED [ 28%]
+tests/test_lab.py::test_rule_checks_pass_a_good_reply_and_fail_a_bad_one PASSED [ 42%]
+tests/test_lab.py::test_phrase_matching_and_sentences PASSED             [ 57%]
+tests/test_lab.py::test_worked_numbers PASSED                            [ 71%]
+tests/test_lab.py::test_bradley_terry_orders_a_clear_winner PASSED       [ 85%]
+tests/test_lab.py::test_multiple_choice_layout PASSED                    [100%]
+
+============================== 7 passed in 0.73s ===============================
+[exit 0]

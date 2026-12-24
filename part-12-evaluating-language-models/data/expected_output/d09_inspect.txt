@@ -1,0 +1,4 @@
+inspect_ai 0.3.298, model hf/Qwen/Qwen2.5-0.5B-Instruct
+
+Inspect: 22/52 pass, accuracy 0.423 (standard error 0.069)
+demo 4 : 21/52 pass, same rules, our own runner

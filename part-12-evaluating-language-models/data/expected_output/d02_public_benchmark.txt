@@ -1,0 +1,7 @@
+MMLU clinical knowledge, test split: 265 questions, chance 25 %
+
+our small GPT             58/265   21.9 %  +/- 2.5  (95 % interval 17.3 to 27.2 %)
+Qwen2.5 0.5B Instruct    141/265   53.2 %  +/- 3.1  (95 % interval 47.2 to 59.1 %)
+SmolLM2 360M Instruct     78/265   29.4 %  +/- 2.8  (95 % interval 24.3 to 35.2 %)
+
+gap between the two open models: 23.8 points; standard error of a gap: 4.2 points

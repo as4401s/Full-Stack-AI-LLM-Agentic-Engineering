@@ -1,0 +1,14 @@
+date_utc: 2026-12-24T00:06:05Z
+uv: uv 0.9.7 (0adb44480 2025-10-30)
+ollama: ollama version is 0.40.25
+judge model: gemma4:e2b id 45d11505b91d
+python: 3.13.9
+numpy: 2.5.5
+torch: 2.8.0
+transformers: 5.27.1
+datasets: 5.2.0
+accelerate: 1.16.0
+tokenizers: 0.23.3
+lm_eval: 0.4.13
+inspect_ai: 0.3.298
+pytest: 9.2.0

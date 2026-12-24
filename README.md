@@ -26,6 +26,7 @@ Only code lives here: no slides, animations, images or videos.
 | 9 | The pretraining data pipeline | [part-09-the-pretraining-data-pipeline](part-09-the-pretraining-data-pipeline) | Medium article: link added when published |
 | 10 | Write and pretrain a GPT | [part-10-write-and-pretrain-a-gpt](part-10-write-and-pretrain-a-gpt) | Medium article: link added when published |
 | 11 | From base model to assistant | [part-11-from-base-model-to-assistant](part-11-from-base-model-to-assistant) | Medium article: link added when published |
+| 12 | Evaluating language models | [part-12-evaluating-language-models](part-12-evaluating-language-models) | Medium article: link added when published |
 
 More folders are added as each video is released.
 

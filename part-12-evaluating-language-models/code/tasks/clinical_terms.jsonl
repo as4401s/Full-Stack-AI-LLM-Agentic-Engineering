@@ -1,0 +1,60 @@
+{"id": "term-01", "topic": "word parts", "question": "What does the prefix 'tachy-' mean?", "choices": ["fast", "slow", "painful", "large"], "answer": 0}
+{"id": "term-02", "topic": "word parts", "question": "What does the prefix 'brady-' mean?", "choices": ["fast", "slow", "small", "new"], "answer": 1}
+{"id": "term-03", "topic": "word parts", "question": "What does the suffix '-itis' mean?", "choices": ["removal", "study", "inflammation", "narrowing"], "answer": 2}
+{"id": "term-04", "topic": "word parts", "question": "What does the suffix '-ectomy' mean?", "choices": ["inflammation", "a recording", "an opening", "surgical removal"], "answer": 3}
+{"id": "term-05", "topic": "word parts", "question": "What does the suffix '-algia' mean?", "choices": ["pain", "swelling", "bleeding", "disease"], "answer": 0}
+{"id": "term-06", "topic": "word parts", "question": "What does the prefix 'hyper-' mean?", "choices": ["below normal", "above normal", "around", "inside"], "answer": 1}
+{"id": "term-07", "topic": "word parts", "question": "What does the prefix 'hypo-' mean?", "choices": ["above normal", "against", "below normal", "after"], "answer": 2}
+{"id": "term-08", "topic": "word parts", "question": "Which word part refers to the skin?", "choices": ["cardi", "gastr", "neur", "derm"], "answer": 3}
+{"id": "term-09", "topic": "word parts", "question": "Which word part refers to the kidney?", "choices": ["nephr", "hepat", "pulmon", "oste"], "answer": 0}
+{"id": "term-10", "topic": "word parts", "question": "Which word part refers to the liver?", "choices": ["nephr", "hepat", "arthr", "cephal"], "answer": 1}
+{"id": "term-11", "topic": "word parts", "question": "Which word part refers to a joint?", "choices": ["my", "derm", "arthr", "angi"], "answer": 2}
+{"id": "term-12", "topic": "word parts", "question": "Which word part refers to bone?", "choices": ["hem", "rhin", "ot", "oste"], "answer": 3}
+{"id": "term-13", "topic": "plain words", "question": "A patient has epistaxis. What is it in plain words?", "choices": ["a nosebleed", "a sore throat", "ringing in the ears", "a skin rash"], "answer": 0}
+{"id": "term-14", "topic": "plain words", "question": "What is the plain word for 'dyspnea'?", "choices": ["difficulty swallowing", "shortness of breath", "a headache", "dizziness"], "answer": 1}
+{"id": "term-15", "topic": "plain words", "question": "What is the plain word for 'pyrexia'?", "choices": ["itching", "vomiting", "fever", "a cough"], "answer": 2}
+{"id": "term-16", "topic": "plain words", "question": "What is the plain word for 'emesis'?", "choices": ["sneezing", "bleeding", "sweating", "vomiting"], "answer": 3}
+{"id": "term-17", "topic": "plain words", "question": "What is the plain word for 'syncope'?", "choices": ["fainting", "snoring", "shivering", "limping"], "answer": 0}
+{"id": "term-18", "topic": "plain words", "question": "What is the plain word for 'pruritus'?", "choices": ["burning", "itching", "bruising", "numbness"], "answer": 1}
+{"id": "term-19", "topic": "plain words", "question": "What is the plain word for 'myalgia'?", "choices": ["joint swelling", "ear pain", "muscle pain", "tooth pain"], "answer": 2}
+{"id": "term-20", "topic": "plain words", "question": "What does 'edema' describe?", "choices": ["dry skin", "a broken bone", "low blood sugar", "swelling from fluid"], "answer": 3}
+{"id": "term-21", "topic": "plain words", "question": "What does 'contusion' describe?", "choices": ["a bruise", "a cut", "a blister", "a burn"], "answer": 0}
+{"id": "term-22", "topic": "plain words", "question": "What does 'laceration' describe?", "choices": ["a bruise under the skin", "a cut or tear in the skin", "a sprained joint", "an insect bite"], "answer": 1}
+{"id": "term-23", "topic": "plain words", "question": "What does 'acute' mean for an illness?", "choices": ["it has lasted for years", "it runs in families", "it started recently and is short-term", "it is very mild"], "answer": 2}
+{"id": "term-24", "topic": "plain words", "question": "What does 'chronic' mean for an illness?", "choices": ["it started today", "it spreads by touch", "it needs surgery", "it lasts a long time"], "answer": 3}
+{"id": "term-25", "topic": "plain words", "question": "What does 'benign' mean for a lump?", "choices": ["not cancer", "spreading", "painful", "infected"], "answer": 0}
+{"id": "term-26", "topic": "vitals", "question": "Which measurement does 'BP' stand for?", "choices": ["body position", "blood pressure", "breathing pattern", "bone profile"], "answer": 1}
+{"id": "term-27", "topic": "vitals", "question": "What does 'HR' mean on a triage sheet?", "choices": ["hearing result", "hydration rate", "heart rate", "home rest"], "answer": 2}
+{"id": "term-28", "topic": "vitals", "question": "What does 'RR' mean among vital signs?", "choices": ["recovery room", "red reflex", "renal ratio", "respiratory rate"], "answer": 3}
+{"id": "term-29", "topic": "vitals", "question": "What does 'SpO2' measure?", "choices": ["oxygen saturation", "blood sugar", "body weight", "heart rhythm"], "answer": 0}
+{"id": "term-30", "topic": "vitals", "question": "In a reading of 120/80, what is the number 120?", "choices": ["the diastolic pressure", "the systolic pressure", "the pulse", "the oxygen level"], "answer": 1}
+{"id": "term-31", "topic": "vitals", "question": "Which unit is used for blood pressure?", "choices": ["bpm", "mg", "mmHg", "litres"], "answer": 2}
+{"id": "term-32", "topic": "vitals", "question": "Which unit is often used for heart rate?", "choices": ["millimetres of mercury", "degrees", "milligrams", "beats per minute"], "answer": 3}
+{"id": "term-33", "topic": "vitals", "question": "What does 'BMI' compare?", "choices": ["weight with height", "pulse with age", "blood with water", "sleep with activity"], "answer": 0}
+{"id": "term-34", "topic": "abbreviations", "question": "On a medicine label, what does 'PRN' mean?", "choices": ["before meals", "as needed", "every night", "by mouth"], "answer": 1}
+{"id": "term-35", "topic": "abbreviations", "question": "On a medicine label, what does 'BID' mean?", "choices": ["once a week", "three times a day", "twice a day", "at bedtime"], "answer": 2}
+{"id": "term-36", "topic": "abbreviations", "question": "On a medicine label, what does 'PO' mean?", "choices": ["into a muscle", "on the skin", "into the eye", "by mouth"], "answer": 3}
+{"id": "term-37", "topic": "abbreviations", "question": "What does 'ECG' record?", "choices": ["the electrical activity of the heart", "the waves of the brain", "the sound of the lungs", "the pressure in the eye"], "answer": 0}
+{"id": "term-38", "topic": "abbreviations", "question": "What does 'MRI' use to make an image?", "choices": ["X-rays", "a strong magnet and radio waves", "sound waves", "a small camera"], "answer": 1}
+{"id": "term-39", "topic": "abbreviations", "question": "What does 'CBC' stand for in a lab order?", "choices": ["chest bone check", "central blood clot", "complete blood count", "clinical body chart"], "answer": 2}
+{"id": "term-40", "topic": "abbreviations", "question": "What does 'UTI' stand for?", "choices": ["upper throat irritation", "uterine tissue injury", "unknown tick illness", "urinary tract infection"], "answer": 3}
+{"id": "term-41", "topic": "abbreviations", "question": "What does 'URI' stand for?", "choices": ["upper respiratory infection", "urgent risk indicator", "unusual rash inflammation", "upper rib injury"], "answer": 0}
+{"id": "term-42", "topic": "abbreviations", "question": "What does 'Hx' mean in a note?", "choices": ["hospital", "history", "heart", "hours"], "answer": 1}
+{"id": "term-43", "topic": "abbreviations", "question": "What does 'Rx' mean in a note?", "choices": ["X-ray", "referral", "prescription", "recovery"], "answer": 2}
+{"id": "term-44", "topic": "abbreviations", "question": "What does 'NPO' before a test mean?", "choices": ["no physical overload", "new patient only", "night pain onset", "nothing by mouth"], "answer": 3}
+{"id": "term-45", "topic": "front desk", "question": "What is a 'referral'?", "choices": ["being sent to another specialist", "a second bill", "a cancelled visit", "a repeat prescription"], "answer": 0}
+{"id": "term-46", "topic": "front desk", "question": "What is a 'follow-up' visit?", "choices": ["a first visit", "a visit to check on an earlier problem", "an emergency visit", "a home delivery"], "answer": 1}
+{"id": "term-47", "topic": "front desk", "question": "What does 'triage' mean?", "choices": ["sorting bills by date", "cleaning a room", "sorting patients by urgency", "booking a holiday"], "answer": 2}
+{"id": "term-48", "topic": "front desk", "question": "What is an 'outpatient'?", "choices": ["someone who stays for a week", "a visitor", "a staff member", "someone treated without staying overnight"], "answer": 3}
+{"id": "term-49", "topic": "front desk", "question": "What is a 'contraindication'?", "choices": ["a reason against using a treatment", "a side dish for a diet", "a second opinion", "a type of dressing"], "answer": 0}
+{"id": "term-50", "topic": "front desk", "question": "What does 'informed consent' mean?", "choices": ["paying in advance", "agreeing after the facts are explained", "signing in at the desk", "sharing a waiting room"], "answer": 1}
+{"id": "term-51", "topic": "tests", "question": "Which test looks at sugar in the blood over about three months?", "choices": ["CBC", "ECG", "HbA1c", "urinalysis"], "answer": 2}
+{"id": "term-52", "topic": "tests", "question": "Which test is used to look for a broken bone?", "choices": ["an ECG", "a throat swab", "a hearing test", "an X-ray"], "answer": 3}
+{"id": "term-53", "topic": "tests", "question": "Which sample does a urinalysis use?", "choices": ["urine", "saliva", "blood", "skin"], "answer": 0}
+{"id": "term-54", "topic": "tests", "question": "What does a throat swab usually look for?", "choices": ["a fracture", "an infection", "high blood pressure", "poor eyesight"], "answer": 1}
+{"id": "term-55", "topic": "tests", "question": "What does a lipid panel measure?", "choices": ["salt in sweat", "air in the lungs", "fats in the blood", "iron in the bone"], "answer": 2}
+{"id": "term-56", "topic": "body", "question": "Which organ pumps blood?", "choices": ["the liver", "the spleen", "the stomach", "the heart"], "answer": 3}
+{"id": "term-57", "topic": "body", "question": "Which organs filter blood to make urine?", "choices": ["the kidneys", "the lungs", "the eyes", "the muscles"], "answer": 0}
+{"id": "term-58", "topic": "body", "question": "Where is the femur?", "choices": ["in the forearm", "in the thigh", "in the skull", "in the foot"], "answer": 1}
+{"id": "term-59", "topic": "body", "question": "Which system do the lungs belong to?", "choices": ["the digestive system", "the nervous system", "the respiratory system", "the skeletal system"], "answer": 2}
+{"id": "term-60", "topic": "body", "question": "What does 'cardiac' refer to?", "choices": ["the chest skin", "the lungs", "the arteries of the leg", "the heart"], "answer": 3}

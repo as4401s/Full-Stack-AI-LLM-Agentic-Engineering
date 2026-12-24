@@ -1,0 +1,49 @@
+$ uv run python worked_examples.py
+1. perplexity
+   -ln p per token: 0.6931 1.3863 2.3026 0.9163
+   average 1.3246, perplexity e^1.3246 = 3.76
+
+   two tokens, 1/2 and 1/8: 0.6931 2.0794 average 1.3863, perplexity 4.00
+
+   why the logarithm: a product of chances becomes a sum of surprises
+   product 0.005, surprises 0.69 + 1.39 + 2.30 + 0.92 = 5.30
+   minus the logarithm of the product: 5.30
+
+2. bits per byte
+   120 nats of surprise over 60 bytes: 2.89 bits per byte
+
+3. how sure is an accuracy
+   75 % on 200 questions: standard error 3.1 points, about +/- 6 points at 95 %
+   71 % against 73 % on 200 questions each: gap 2 points, standard error of the gap 4.5 points
+   for a standard error of 1 point, half of that gap: about 4,030 questions per model
+   75 % on 50 questions: about +/- 12 points at 95 %
+   75 % on 800 questions: about +/- 3 points at 95 %
+
+4. Cohen's kappa
+   agreement 0.85, chance agreement 0.50, kappa (0.85 - 0.50) / (1 - 0.50) = 0.70
+
+   a judge that always says pass, against a person who passed 90 of 100:
+   agreement 0.90, chance agreement 0.90, kappa 0.00
+
+5. one Elo game
+   A 1500 against B 1600: A is expected to score 0.36
+   A wins: A 1520, B 1580
+   B wins: B 1612, A 1488 (the favourite gains only 12 points)
+
+   what a rating gap means (expected score of the leader)
+   gap   0: 0.50
+   gap  10: 0.51
+   gap 100: 0.64
+   gap 200: 0.76
+   gap 400: 0.91
+
+6. position bias
+   position 1 won 60 of 100 verdicts: 60 %, a fair judge 50 %
+
+7. reliability over repeated tries
+   90 % per try, all 8 tries succeed: 0.9^8 = 0.43
+
+8. a small eval set has a wide range
+   39 of 52 pass: 75 %, 95 % range 62 % to 85 %
+
+[exit 0]
