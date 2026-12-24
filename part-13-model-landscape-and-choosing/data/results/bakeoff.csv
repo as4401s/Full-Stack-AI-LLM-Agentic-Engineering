@@ -1,0 +1,7 @@
+model,open_weight,licence,passed,median_seconds,tokens_in,tokens_out,usd_per_10000_a_day
+IBM Granite 4.0 350M,True,Apache 2.0,10/20,0.16,238,21,0
+Qwen3 0.6B,True,Apache 2.0,11/20,0.31,251,37,0
+Gemma 4 E2B,True,Apache 2.0,17/20,0.28,245,24,0
+Claude Haiku 5.5,False,Anthropic commercial terms,not run,not run,244,28,0.38
+GPT-6 Luna,False,OpenAI services agreement,not run,not run,244,28,0.38
+Gemini 3.5 Flash-Lite,False,Google API terms,not run,not run,244,28,1.42

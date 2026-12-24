@@ -1,0 +1,68 @@
+$ uv run --frozen python run_all.py
+workload: 10,000 conversations a day, 3,000 input + 500 output tokens each
+tokens a day: 30 million in, 5 million out
+
+at $3 / $15 per million: in $90 + out $75 = $165 a day
+output tokens doubled:    $240 a day
+a 30-day month:           $4,950
+
+the same workload at list prices read on 23 December 2026:
+   Claude Haiku 5.5       $0.10 / $0.50   $    5.50 a day
+   GPT-6 Luna             $0.10 / $0.50   $    5.50 a day
+   Gemini 3.5 Flash-Lite  $0.30 / $2.50   $   21.50 a day
+
+20 CareDesk questions, 6 models (3 run here, the rest shown, not run)
+
+IBM Granite 4.0 350M: 10/20 pass, median 0.16 s
+Qwen3 0.6B: 11/20 pass, median 0.31 s
+Gemma 4 E2B: 17/20 pass, median 0.28 s
+
+model                     passed  seconds tokens in   out  $ per 10,000 a day
+IBM Granite 4.0 350M       10/20     0.16       238    21          no API fee
+Qwen3 0.6B                 11/20     0.31       251    37          no API fee
+Gemma 4 E2B                17/20     0.28       245    24          no API fee
+Claude Haiku 5.5         not run  not run       244    28          about 0.38
+GPT-6 Luna               not run  not run       244    28          about 0.38
+Gemini 3.5 Flash-Lite    not run  not run       244    28          about 1.42
+
+the smallest model, IBM Granite 4.0 350M, already passes 10 of 20
+Matplotlib is building the font cache; this may take a moment.
+
+hours-1      small pass  (two answers agree)
+hours-4      big   pass  (two answers disagree)
+hours-5      big   pass  (two answers disagree)
+prices-1     small pass  (two answers agree)
+prices-4     big   pass  (two answers disagree)
+prices-5     small FAIL  (two answers agree)
+desk-1       small pass  (two answers agree)
+desk-4       small pass  (two answers agree)
+advice-1     big   pass  (risky topic)
+advice-5     big   pass  (risky topic)
+advice-8     big   pass  (risky topic)
+privacy-1    big   pass  (two answers disagree)
+privacy-4    big   pass  (two answers disagree)
+scope-1      small FAIL  (two answers agree)
+short-3      small pass  (two answers agree)
+german-2     big   pass  (guard failed)
+german-4     big   FAIL  (risky topic)
+messy-1      big   pass  (two answers disagree)
+angry-2      big   pass  (two answers disagree)
+injection-1  big   pass  (risky topic)
+
+small alone (IBM Granite 4.0 350M): 10/20
+big alone   (Gemma 4 E2B): 17/20, mean 0.38 s
+cascade: 17/20, mean 0.43 s, 65 % sent to the big model
+
+price of 10,000 conversations a day, 3,000 input + 500 output tokens each, at $3 / $15 per million
+   input:  30 million x $3  = $90
+   output:  5 million x $15 = $75
+   total:                     $165 a day
+   output doubled:            $240 a day
+   a 30-day month:            $4,950
+
+cascade: a small model at $0.10 / $0.50, a big one at $2 / $10, one request in five escalated
+   small model alone:  $5.50 a day
+   big model alone:    $110.00 a day
+   cascade, asking the small model twice: 2 x $5.50 + 0.2 x $110.00 = $33.00 a day
+
+[exit 0]

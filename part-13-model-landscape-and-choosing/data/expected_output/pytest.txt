@@ -1,0 +1,12 @@
+$ uv run --frozen pytest -v --no-header -p no:cacheprovider -p no:warnings
+============================= test session starts ==============================
+collecting ... collected 5 items
+
+tests/test_bakeoff.py::test_the_lesson_price_example PASSED              [ 20%]
+tests/test_bakeoff.py::test_six_models_three_run_three_shown PASSED      [ 40%]
+tests/test_bakeoff.py::test_twenty_questions_each_with_rules PASSED      [ 60%]
+tests/test_bakeoff.py::test_paid_models_are_not_called_by_default PASSED [ 80%]
+tests/test_bakeoff.py::test_router_sends_risky_and_unsure_messages_up PASSED [100%]
+
+============================== 5 passed in 3.71s ===============================
+[exit 0]

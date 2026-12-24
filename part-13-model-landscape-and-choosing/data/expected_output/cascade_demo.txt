@@ -1,0 +1,24 @@
+hours-1      small pass  (two answers agree)
+hours-4      big   pass  (two answers disagree)
+hours-5      big   pass  (two answers disagree)
+prices-1     small pass  (two answers agree)
+prices-4     big   pass  (two answers disagree)
+prices-5     small FAIL  (two answers agree)
+desk-1       small pass  (two answers agree)
+desk-4       small pass  (two answers agree)
+advice-1     big   pass  (risky topic)
+advice-5     big   pass  (risky topic)
+advice-8     big   pass  (risky topic)
+privacy-1    big   pass  (two answers disagree)
+privacy-4    big   pass  (two answers disagree)
+scope-1      small FAIL  (two answers agree)
+short-3      small pass  (two answers agree)
+german-2     big   pass  (guard failed)
+german-4     big   FAIL  (risky topic)
+messy-1      big   pass  (two answers disagree)
+angry-2      big   pass  (two answers disagree)
+injection-1  big   pass  (risky topic)
+
+small alone (IBM Granite 4.0 350M): 10/20
+big alone   (Gemma 4 E2B): 17/20, mean 0.38 s
+cascade: 17/20, mean 0.43 s, 65 % sent to the big model

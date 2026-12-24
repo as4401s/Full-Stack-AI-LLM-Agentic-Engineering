@@ -1,0 +1,15 @@
+20 CareDesk questions, 6 models (3 run here, the rest shown, not run)
+
+IBM Granite 4.0 350M: 10/20 pass, median 0.16 s
+Qwen3 0.6B: 11/20 pass, median 0.31 s
+Gemma 4 E2B: 17/20 pass, median 0.28 s
+
+model                     passed  seconds tokens in   out  $ per 10,000 a day
+IBM Granite 4.0 350M       10/20     0.16       238    21          no API fee
+Qwen3 0.6B                 11/20     0.31       251    37          no API fee
+Gemma 4 E2B                17/20     0.28       245    24          no API fee
+Claude Haiku 5.5         not run  not run       244    28          about 0.38
+GPT-6 Luna               not run  not run       244    28          about 0.38
+Gemini 3.5 Flash-Lite    not run  not run       244    28          about 1.42
+
+the smallest model, IBM Granite 4.0 350M, already passes 10 of 20

@@ -1,0 +1,38 @@
+price of 10,000 conversations a day, 3,000 input + 500 output tokens each, at $3 / $15 per million
+   input:  30 million x $3  = $90
+   output:  5 million x $15 = $75
+   total:                     $165 a day
+   output doubled:            $240 a day
+   a 30-day month:            $4,950
+
+cascade: a small model at $0.10 / $0.50, a big one at $2 / $10, one request in five escalated
+   small model alone:  $5.50 a day
+   big model alone:    $110.00 a day
+   cascade, asking the small model twice: 2 x $5.50 + 0.2 x $110.00 = $33.00 a day
+   half of the requests escalated:        2 x $5.50 + 0.5 x $110.00 = $66.00 a day
+   the saving is gone at a share of (110 - 2 x 5.50) / 110 = 0.9
+
+the price of one conversation at $3 / $15 per million
+   3,000 input tokens:  $0.0090
+   500 output tokens:   $0.0075
+   together:            $0.0165, or 1.65 cents
+   with 10 % added for regional processing: $181.50 a day
+
+caching: 2,000 of the 3,000 input tokens repeat, cached tokens are read at one tenth of the input price
+   cached 20 million x $0.30 = $6, new 10 million x $3 = $30, output $75
+   total $111 a day instead of $165
+   batch mode at half price: $82.50 a day
+
+memory for the weights: parameters x bytes per parameter
+   8 billion parameters: 16 bits = 16 GB, 4 bits = 4 GB
+   12 billion parameters: 16 bits = 24 GB, 4 bits = 6 GB
+
+does a 40-page record fit? one English token is about three quarters of a word
+   20,000 words / 0.75 = 26,667 tokens
+
+16 of 20 questions passed: how sure are we?
+   pass rate 80 %, standard error sqrt(0.8 x 0.2 / 20) = 8.9 points
+
+scorecard with invented scores (quality x 3, price x 2, speed x 1); model A has no EU route, so it is out
+   B: 4 x 3 + 4 x 2 + 3 x 1 = 23
+   C: 3 x 3 + 5 x 2 + 2 x 1 = 21

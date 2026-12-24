@@ -1,0 +1,29 @@
+date_utc: 2026-12-24T00:32:12Z
+uv: uv 0.9.7 (0adb44480 2025-10-30)
+ollama: ollama version is 0.40.25
+models used (name, id, size):
+  qwen3:0.6b 7df6b6e09427 522 MB
+  granite4:350m 5eee845b49c4 708 MB
+  gemma4:e2b 45d11505b91d 7.5 GB
+
+== licence text of granite4:350m (first lines)
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+== licence text of qwen3:0.6b (first lines)
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+== licence text of gemma4:e2b (first lines)
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+python: 3.13.9
+litellm: 1.111.1
+matplotlib: 3.11.2
+pytest: 9.2.0

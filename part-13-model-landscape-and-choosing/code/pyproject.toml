@@ -1,0 +1,22 @@
+[project]
+name = "model-bakeoff"
+version = "0.1.0"
+description = "Lesson 13: the model landscape and how to choose - 20 front-desk questions through six models, a quality, cost and latency table, price maths and a small cascade"
+requires-python = ">=3.12"
+dependencies = [
+    "litellm==1.111.1",        # one call shape for many model providers; exact version pinned
+    "matplotlib>=3.9",         # draws the quality and speed chart
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",               # test runner
+]
+
+[tool.uv]
+package = false                                   # an application, not a library: run it from this folder
+exclude-newer = "2026-12-01T00:00:00Z"            # a cooling-off rule: only releases published before this date are installed
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
